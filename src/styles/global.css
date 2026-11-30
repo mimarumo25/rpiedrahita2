@@ -173,7 +173,14 @@
   .section-space { @apply py-12 sm:py-16; }
   .site-nav { background: rgba(255,255,255,.94); }
   .text-gradient { @apply bg-grad-institu bg-clip-text text-transparent; }
-  .hero-section { min-height: min(900px, 100svh); }
+  .hero-section {
+    min-height: min(900px, 100svh);
+    background-color: #1b2e44;
+    background-image: url("data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAACQBgCdASooABEAPr1OnkqnJCKhsBqtUOAXiWMArDMqxQAVY1u0np9O6h5+Hs/WvqQRjOYG8EczZ8OhoGhQAP7kXrUWGYehM+y8HEznFSGYPLKK3omDTAkGPm07RboxfQMCPsUoHKBYB/UkC0hrdAvoviizq0gH6Ma69e2kVkAuqMr6KY48ip0SXcAfFW/ieyGKioajBe7yJdFlevnKsEUEHwcgnUJWSUPd2QAA");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
   .hero-background { object-position: center; }
   .hero-shade { background: linear-gradient(180deg, rgba(15, 18, 22, 0.35), rgba(15, 18, 22, 0.25) 55%, rgba(15, 18, 22, 0.15)); }
   .hero-secondary { border: 2px solid rgba(255,255,255,.85); background: rgba(15, 18, 22, 0.62); backdrop-filter: blur(6px); color: white; }
@@ -221,6 +228,7 @@
   .skip-link:focus { top: 1rem; }
 }
 @media (max-width: 639px) {
+  .hero-section { background-position: 58% center; }
   .hero-background { object-position: 58% center; }
   .hero-title { letter-spacing: -.03em; }
   .word-mark { white-space: normal; }

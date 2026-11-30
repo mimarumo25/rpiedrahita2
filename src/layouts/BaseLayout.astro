@@ -31,6 +31,9 @@ const siteRoot = new URL('/', Astro.site).toString();
 const canonical = new URL(canonicalPath, Astro.site).toString();
 const logoUrl = new URL('/logotipo.png', Astro.site).toString();
 const socialImage = await getImage({ src: oficinas, width: 1200, format: 'jpg', quality: 82 });
+const heroPreload = canonicalPath === '/'
+  ? await getImage({ src: oficinas, widths: [480, 768, 1120, 1600, 1931], format: 'webp', quality: 74 })
+  : null;
 const imageUrl = new URL(socialImage.src, Astro.site).toString();
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
 
@@ -232,9 +235,35 @@ const structuredData = {
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {heroPreload && (
+      <link
+        rel="preload"
+        as="image"
+        type="image/webp"
+        imagesrcset={heroPreload.srcSet.attribute}
+        imagesizes="100vw"
+        fetchpriority="high"
+      />
+    )}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="relative min-h-screen">
