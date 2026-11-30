@@ -33,6 +33,7 @@ test('la salida pública de la landing contiene contenido real, sin metodología
   assert.match(html, /NIT N° 890\.936\.772 – 4/);
   assert.doesNotMatch(html, /Lorem ipsum|Texto provisional|relleno provisional/i);
   assert.doesNotMatch(html, /Imagen de referencia</);
+  assert.doesNotMatch(html, /image-lightbox|data-lightbox-trigger|cursor-zoom-in|Clic para ampliar|Ampliar foto/i);
   assert.ok(html.includes('https://www.instagram.com/p/C7kjm7dRlBs/'), 'Enlace de Instagram');
   assert.ok(html.includes('https://www.facebook.com/rpiedrahitacontadores'), 'Enlace de Facebook');
   assert.ok(html.includes('/CALENDARIO_rp.pdf'), 'Enlace a Calendario Tributario 2026');
