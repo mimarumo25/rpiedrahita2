@@ -10,5 +10,5 @@ const { titulo, tituloDestacado, descripcion } = Astro.props;
   <h2 class="font-display text-fluid-xl font-extrabold leading-tight tracking-tight text-black">
     {titulo}{tituloDestacado && <span class="mt-1 block text-black">{tituloDestacado}</span>}
   </h2>
-  {descripcion && <p class="mx-auto mt-5 max-w-2xl text-fluid-base leading-relaxed text-black">{descripcion}</p>}
+  {descripcion && <p class="mx-auto mt-5 max-w-2xl text-fluid-base font-medium leading-relaxed text-black">{descripcion}</p>}
 </div>

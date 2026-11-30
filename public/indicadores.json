@@ -2,9 +2,13 @@
   "anioVigente": 2026,
   "anioAnterior": 2025,
   "uvt": 52374,
+  "normaUvt": "Resolución DIAN 000238 del 15 de diciembre de 2025",
   "smlmv": 1750905,
+  "normaSmlmv": "Decreto 1469 del 29 de diciembre de 2025",
+  "auxilioTransporte": 249095,
+  "normaAuxilioTransporte": "Decreto 1470 del 29 de diciembre de 2025",
   "smlmvAnioAnterior": 1423500,
+  "normaSmlmvAnioAnterior": "Decreto 1572 del 24 de diciembre de 2024",
   "topeActivosRevisoriaSmlmv": 5000,
   "topeIngresosRevisoriaSmlmv": 3000
 }
-

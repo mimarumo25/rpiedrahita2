@@ -1,15 +1,31 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { whatsappLink, firma, navegacion } from '../data/sitio';
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === '/';
+const resolveHref = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` : href);
+const isCurrent = (href: string) =>
+  !href.startsWith('#') && (pathname === href || pathname === `${href}/`);
 ---
 <header id="site-header" class="fixed inset-x-0 top-0 z-50">
   <div class="container-rp">
     <nav class="site-nav mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 shadow-soft backdrop-blur-xl sm:px-6" aria-label="Navegación principal">
-      <a href="#inicio" class="shrink-0" aria-label={`${firma.nombre} — Inicio`}>
+      <a href={isHome ? '#inicio' : '/'} class="shrink-0" aria-label={`${firma.nombre} — Inicio`}>
         <img src="/logotipo.png" alt={firma.nombre} width="280" height="76" class="h-9 w-auto sm:h-10" decoding="async" />
       </a>
       <ul class="hidden items-center gap-5 lg:flex">
-        {navegacion.map((item) => <li><a href={item.href} class="nav-link">{item.label}</a></li>)}
+        {navegacion.map((item) => (
+          <li>
+            <a
+              href={resolveHref(item.href)}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              class="nav-link"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
       <a href={whatsappLink} target="_blank" rel="noopener" class="btn-coral hidden px-5 py-2.5 lg:inline-flex">
         <Icon name="ph:whatsapp-logo-fill" class="h-4 w-4" /> Conversemos
@@ -21,7 +37,7 @@ import { whatsappLink, firma, navegacion } from '../data/sitio';
     </nav>
     <noscript>
       <nav aria-label="Navegación móvil" class="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 rounded-2xl bg-white p-3 text-sm font-semibold text-black lg:hidden">
-        {navegacion.map((item) => <a href={item.href}>{item.label}</a>)}
+        {navegacion.map((item) => <a href={resolveHref(item.href)}>{item.label}</a>)}
       </nav>
     </noscript>
   </div>
@@ -34,7 +50,18 @@ import { whatsappLink, firma, navegacion } from '../data/sitio';
     </div>
     <nav aria-label="Navegación móvil">
       <ul class="space-y-1">
-        {navegacion.map((item) => <li><a href={item.href} class="block rounded-xl px-3 py-3 font-semibold hover:bg-institu/10" data-nav-link>{item.label}</a></li>)}
+        {navegacion.map((item) => (
+          <li>
+            <a
+              href={resolveHref(item.href)}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              class="block rounded-xl px-3 py-3 font-semibold hover:bg-institu/10"
+              data-nav-link
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
       </ul>
     </nav>
     <a href={whatsappLink} target="_blank" rel="noopener" class="btn-coral mt-5 w-full">Conversemos</a>

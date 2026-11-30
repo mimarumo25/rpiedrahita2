@@ -1,0 +1,290 @@
+---
+import { Icon } from 'astro-icon/components';
+import { firma } from '../data/sitio';
+---
+<dialog
+  id="politica-tratamiento-datos"
+  aria-labelledby="titulo-politica-datos"
+  class="policy-dialog m-auto w-[min(94vw,54rem)] rounded-3xl border border-navy/10 bg-white p-0 text-black shadow-soft-lg"
+>
+  <div class="flex items-start justify-between gap-4 border-b border-navy/10 bg-blanco-co px-6 py-5 sm:px-8">
+    <div>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-institu/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-institu">
+        Documento Oficial · Vigente desde el 16 de julio de 2025
+      </span>
+      <h2 id="titulo-politica-datos" class="mt-2 font-display text-xl font-extrabold text-black sm:text-2xl">
+        Política de Tratamiento de Datos Personales.
+      </h2>
+      <p class="mt-1 text-xs font-bold text-black">
+        {firma.nombreCompleto} · NIT N° 890.936.772 – 4
+      </p>
+    </div>
+    <button
+      type="button"
+      data-close-policy
+      aria-label="Cerrar Política de Tratamiento de Datos Personales"
+      class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-navy/15 bg-white text-navy transition hover:border-institu hover:text-institu"
+    >
+      <Icon name="ph:x-bold" class="h-4 w-4" />
+    </button>
+  </div>
+
+  <div class="max-h-[72vh] space-y-5 overflow-y-auto px-6 py-6 text-sm font-medium leading-relaxed text-black sm:px-8">
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">1. Introducción</h3>
+      <p>
+        De conformidad con el artículo 15° de la Constitución Política Nacional, el cual establece los derechos a la intimidad, el buen nombre, el acceso y actualización de la información personal, junto con las disposiciones de la Ley 1581 de 2012 y la Ley 1266 de 2008, la firma <strong>RPIEDRAHÍTA AUDITORES &amp; ASOCIADOS S.A.S.</strong> (en adelante <strong>LA EMPRESA</strong>) reconoce la importancia de la seguridad, privacidad y confidencialidad de los datos personales que reposan en sus bases de información interna; además, los derechos constitucionales de las personas a conocer, actualizar, rectificar, suprimir y revocar la autorización sobre el tratamiento de sus datos.
+      </p>
+      <p>
+        En este sentido, <strong>LA EMPRESA</strong> presenta la <strong>POLÍTICA PARA EL TRATAMIENTO DE DATOS PERSONALES</strong>, de obligatorio cumplimiento para todas las personas naturales o jurídicas que manejen los datos registrados en sus bases de información y establece los canales de comunicación para que los titulares de los datos ejerzan sus derechos. Por ello, se informa a los interesados que los datos personales recolectados serán tratados conforme a los principios establecidos en la Ley 1581 de 2012 y demás regulaciones aplicables en esta materia. Para todos los fines pertinentes, se da a conocer la información del <strong>RESPONSABLE DEL TRATAMIENTO DE LOS DATOS PERSONALES</strong>:
+      </p>
+      <div class="overflow-hidden rounded-2xl border border-navy/15 bg-blanco-co">
+        <dl class="divide-y divide-navy/10 text-xs sm:text-sm">
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-black">Nombre o razón social</dt>
+            <dd class="font-semibold text-black">RPIEDRAHÍTA AUDITORES &amp; ASOCIADOS S.A.S.</dd>
+          </div>
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-black">Identificación</dt>
+            <dd class="font-semibold text-black">NIT N° 890.936.772 – 4</dd>
+          </div>
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-black">Domicilio</dt>
+            <dd class="font-semibold text-black">Medellín (Antioquia)</dd>
+          </div>
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-black">Dirección</dt>
+            <dd class="font-semibold text-black">Carrera 50 N° 52 – 22, Oficina 501, Edificio Bermora</dd>
+          </div>
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-black">Teléfono</dt>
+            <dd class="font-semibold text-black"><a href={firma.contacto.telefonoFijoHref} class="text-institu underline">{firma.contacto.telefonoFijo}</a></dd>
+          </div>
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-black">Correo electrónico</dt>
+            <dd class="font-semibold text-black"><a href={firma.contacto.emailHref} class="text-institu underline">{firma.contacto.email}</a></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">2. Alcance</h3>
+      <p>
+        La presente Política tiene por finalidad brindar información clara y completa sobre el Tratamiento que le dará <strong>LA EMPRESA</strong> a los Datos Personales que reposen en sus bases de información, cumpliendo con los requisitos de transparencia y diligencia exigidos por el marco jurídico; ajustándose a los lineamientos de la Superintendencia de Industria y Comercio, la legislación vigente y aplicando medidas de seguridad adecuadas para la protección de los datos personales.
+      </p>
+      <p>
+        Para lograrlo, la política establecerá los criterios para la recolección, almacenamiento, uso, circulación y supresión de los datos personales, garantizando su confidencialidad e integridad en todo momento; además, <strong>LA EMPRESA</strong> implementará los procedimientos para gestionar las peticiones, solicitudes, quejas y reclamos relacionados con los derechos de los titulares, actualizándose periódicamente para cumplir con las disposiciones normativas y fomentar una cultura de protección de los datos en la organización. El Tratamiento abarca la recolección, almacenamiento, circulación, actualización, archivo y supresión de los Datos Personales.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">3. Compromiso de la Dirección</h3>
+      <p>
+        <strong>LA EMPRESA</strong> reconoce la importancia de salvaguardar la privacidad de la información de sus empleados, clientes, contratistas, aliados y en general de todos sus grupos de interés respecto de los cuales ejerce el tratamiento de datos personales derivados de sus actividades económicas. Por ello, el <strong>Área Administrativa y Financiera</strong> liderará la gestión pertinente, asegurando procesos éticos, legales y transparentes en todas las actividades relacionadas con el tratamiento de los datos personales, guiada por las siguientes directrices:
+      </p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>Cumplir con las leyes y las regulaciones de privacidad, transparencia y legitimidad en el tratamiento de los datos.</li>
+        <li>Implementar las medidas de seguridad necesarias, mediante enfoques técnicos, humanos y administrativos apropiados, para prevenir los accesos no autorizados, divulgación, alteración o destrucción indebida de los datos y el fomento de la conciencia en privacidad para todos los involucrados en el tratamiento de los datos.</li>
+        <li>Respetar los derechos de los titulares de la información y facilitar su ejercicio de manera efectiva.</li>
+      </ul>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">4. Destinatarios</h3>
+      <p>
+        Esta política le es aplicable a todas las bases de datos, físicas y/o digitales, que contengan datos de personas, tratados por <strong>LA EMPRESA</strong> cuando actúa como el <strong>RESPONSABLE DEL TRATAMIENTO</strong> y a terceros que los traten en desarrollo de sus relaciones contractuales con <strong>LA EMPRESA</strong>.
+      </p>
+      <p>
+        Por ende, la política es de obligatorio conocimiento y cumplimiento para todas las personas naturales o jurídicas encargadas de la administración de las bases de datos y/o archivos con información personal que son responsabilidad de <strong>LA EMPRESA</strong>. Esto incluye líderes de procesos, empleados, aliados y contratistas que interactúen de cualquier forma con el manejo de archivos y los que atiendan las peticiones relacionadas con los derechos de los titulares de la información. Además, tiene por objeto proporcionar a la ciudadanía en general la información completa sobre el tratamiento y las finalidades del tratamiento de sus datos, así como los derechos que pueden ejercer como titulares.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">5. Definiciones</h3>
+      <p>
+        De acuerdo con las estipulaciones contempladas en el marco jurídico, a continuación se describen los conceptos que permitirán dar el tratamiento adecuado a cada uno de los temas planteados en el presente documento:
+      </p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li><strong>Autorización:</strong> consentimiento previo, expreso e informado dado por el titular para llevar a cabo el tratamiento de sus datos personales.</li>
+        <li><strong>Base de Datos:</strong> conjunto organizado de los datos personales sujetos a tratamiento.</li>
+        <li><strong>Dato Personal:</strong> cualquier información vinculada o que pueda asociarse a una o varias personas naturales determinadas o determinables.</li>
+        <li><strong>Encargado del Tratamiento:</strong> persona natural o jurídica, pública o privada, que por sí misma o en asocio con otros, realice el tratamiento de los datos personales por cuenta del Responsable del Tratamiento.</li>
+        <li><strong>Responsable del Tratamiento:</strong> persona natural o jurídica, pública o privada, que por sí misma o en asocio con otros, decida sobre la base de datos y el tratamiento de los datos.</li>
+        <li><strong>Dato Público:</strong> dato que la ley o la Constitución determina como tal, así como todos aquellos que no sean semiprivados o privados.</li>
+        <li><strong>Dato Privado:</strong> aquel dato que por su naturaleza íntima o reservada sólo es relevante para el titular de la información.</li>
+        <li><strong>Dato Sensible:</strong> el dato que afecta la intimidad del titular o cuyo uso indebido puede generar su discriminación.</li>
+        <li><strong>Titular:</strong> persona natural cuyos datos personales sean objeto del tratamiento, ya sea directa o indirectamente.</li>
+        <li><strong>Tratamiento:</strong> operación o conjunto de operaciones que tienen que ver con los datos personales, tales como la recolección, almacenamiento, uso, circulación o supresión.</li>
+      </ul>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">6. Principios del Tratamiento de los Datos</h3>
+      <p>
+        De conformidad con lo establecido y desarrollado en el artículo 4° de la Ley 1581 de 2012, las actuaciones de <strong>LA EMPRESA</strong> relacionadas con el tratamiento de los datos personales se regirán por los siguientes principios:
+      </p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li><strong>De la Finalidad:</strong> El tratamiento de los datos personales en LA EMPRESA obedece a una finalidad legítima de acuerdo con la Constitución y la Ley, enmarcado en el manejo de la información para actividades relacionadas con su objeto social.</li>
+        <li><strong>De la Libertad:</strong> El Tratamiento solo puede ejercerse con el consentimiento previo, expreso e informado del Titular. Los datos personales no podrán ser obtenidos o divulgados sin previa autorización.</li>
+        <li><strong>De la Veracidad o Calidad:</strong> La información sujeta a Tratamiento debe ser veraz, completa, exacta, actualizada, comprobable y comprensible.</li>
+        <li><strong>De la Transparencia:</strong> En el tratamiento se garantiza el derecho del Titular a obtener del Responsable o del Encargado del Tratamiento la información concerniente a los datos que reposan en sus bases de información y que le pertenezcan.</li>
+        <li><strong>De la Seguridad:</strong> La información sujeta a Tratamiento se gestionará con las medidas técnicas, humanas y administrativas necesarias para otorgar seguridad a los registros, evitando su adulteración, pérdida, consulta, uso o acceso no autorizado o fraudulento.</li>
+        <li><strong>De la Confidencialidad:</strong> Todas y cada una de las personas que intervienen en el Tratamiento de los datos están obligadas a garantizar la reserva de la información, inclusive una vez finalizada su relación obligacional que la vinculaba con alguna de las labores de tratamiento.</li>
+      </ul>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">7. Categorías Especiales de Datos</h3>
+      <h4 class="font-display text-sm font-bold text-black">7.1. Tratamiento de los datos sensibles</h4>
+      <p>
+        Para el caso de los datos personales sensibles —aquellos que afectan la intimidad del titular o cuyo uso indebido puede generar su discriminación, tales como origen racial o étnico, orientación política, convicciones religiosas o filosóficas, pertenencia a sindicatos, organizaciones sociales o de derechos humanos, así como datos relativos a la salud, a la vida sexual y datos biométricos—, se prohíbe su Tratamiento, excepto cuando:
+      </p>
+      <ul class="list-disc space-y-1 pl-5">
+        <li>Se tenga la autorización explícita del titular, salvo en los casos en que por ley no se requiera.</li>
+        <li>Cuando el Tratamiento sea necesario para salvaguardar el interés vital del titular incapacitado física o jurídicamente, con autorización de sus representantes legales.</li>
+        <li>Para el reconocimiento, ejercicio o defensa de un derecho en un proceso judicial.</li>
+        <li>Con fines históricos, estadísticos o científicos, adoptando estrategias para la supresión de la identidad de los titulares.</li>
+      </ul>
+      <p>
+        <strong>Autorización para el Tratamiento de los Datos Sensibles:</strong> LA EMPRESA informará de manera previa y expresa a los titulares que no están obligados a autorizar el tratamiento de los datos sensibles en virtud de la Ley 1581 de 2012, así como cuáles datos son sensibles y la finalidad del Tratamiento. No se condicionará ninguna actividad a la entrega de datos sensibles, y en el caso de información sobre salud se implementarán medidas para garantizar su confidencialidad.
+      </p>
+      <h4 class="font-display text-sm font-bold text-black">7.2. Tratamiento de los datos de niños, niñas y adolescentes</h4>
+      <p>
+        El tratamiento de datos personales de niños, niñas y adolescentes está generalmente prohibido, salvo datos de naturaleza pública y bajo requisitos legales: que responda al interés superior de los menores, garantice el respeto de sus derechos fundamentales, considere la opinión del menor según su madurez y se adhiera a los principios de la Ley 1581 de 2012, con autorización de su representante legal.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">8. Tratamiento y Finalidades</h3>
+      <p>
+        LA EMPRESA llevará a cabo el tratamiento de los datos personales de acuerdo con el marco legal y las autorizaciones provenientes de los titulares. Las operaciones de recolección, almacenamiento, circulación y/o supresión (cuando no sea posible su supresión debido a la necesidad de archivos históricos, se tomarán medidas para evitar el tratamiento en actividades operacionales diarias) se realizarán solo para las finalidades autorizadas, el desarrollo del objeto social de LA EMPRESA o cuando exista una obligación legal o contractual:
+      </p>
+      <p class="font-bold text-black">Finalidades del Tratamiento:</p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>Permitir el desarrollo adecuado del objeto social de LA EMPRESA, garantizando la prestación de los servicios de outsourcing contable, revisoría fiscal, auditoría, y gestión y procesamiento de la nómina, conforme a lo señalado en nuestro Certificado de Existencia y Representación Legal.</li>
+        <li>Administrar, procesar y utilizar los datos personales de los titulares para cumplir con las obligaciones contractuales, legales y de los servicios, de acuerdo con la normatividad vigente en Colombia.</li>
+        <li>Realizar análisis e investigaciones para evaluar la situación económica, financiera y de control interno de los clientes, en el marco de los servicios.</li>
+        <li>Responder requerimientos y solicitudes relacionadas con el acceso, actualización, rectificación y supresión de los datos personales, así como cualquier otro derecho consagrado en la Ley 1581 de 2012.</li>
+        <li>Enviar correos electrónicos y/o mensajes de texto sobre el estado de trámites, investigaciones, eventos y otros propósitos de LA EMPRESA.</li>
+        <li>Realizar transferencia de los datos a encargados nacionales o internacionales, en desarrollo de relaciones operativas.</li>
+      </ul>
+      <p class="font-bold text-black">Control de Acceso Físico y Lógico:</p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>Implementar medidas de seguridad para limitar el acceso a oficinas, archivos y áreas sensibles.</li>
+        <li>La gestión del acceso a sistemas como OneDrive, SharePoint y licencias de Microsoft Office 365 se realiza a través de solicitud al área de Infraestructura Tecnológica bajo el principio de mínimo privilegio.</li>
+        <li>Garantizar la seguridad del personal y las instalaciones mediante mecanismos de registro, incluyendo los reportes laborales de inicio y actividades diarias.</li>
+      </ul>
+      <p class="font-bold text-black">Gestión Interna de la Empresa:</p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>Realizar análisis estadísticos para mejorar la toma de decisiones y medir indicadores con el fin de optimizar los procesos de LA EMPRESA.</li>
+        <li>Utilizar herramientas tecnológicas, plataformas online y aplicaciones web para personalizar la experiencia y mejorar la calidad de los servicios cumpliendo con la legislación vigente.</li>
+        <li>Recopilar información estándar de registro en el sitio web de LA EMPRESA para administrar y mejorar la navegación, utilizando cookies y web beacons para datos agregados, publicando avisos de privacidad y solicitudes de autorización conforme a la ley.</li>
+      </ul>
+      <p class="font-bold text-black">Relacionadas al Talento Humano, Atención al Ciudadano, Eventos y Contratistas:</p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li><strong>Talento Humano:</strong> Gestionar la vinculación, evaluación y desvinculación de empleados; ejecutar programas de Seguridad y Salud en el Trabajo y bienestar; mantener registros de historia laboral, nómina, capacitación y procesos disciplinarios; y supervisar el uso adecuado y seguro de los equipos y sistemas informáticos corporativos.</li>
+        <li><strong>Atención al Ciudadano:</strong> Gestionar solicitudes y peticiones respetando los derechos de protección de datos; recolectar datos de contacto y encuestas de satisfacción; caracterizar usuarios bajo su consentimiento; y grabar llamadas de atención informando previamente sobre dicha grabación.</li>
+        <li><strong>Gestión de Eventos y Reuniones:</strong> Controlar asistencia, enviar información sobre eventos, noticias y servicios, desarrollar campañas de divulgación y capacitación, y capturar imágenes o grabaciones con autorización previa de los participantes.</li>
+        <li><strong>Proveedores y Contratistas:</strong> Recolectar y gestionar datos para selección, contratación y evaluación de servicios, y transferir información cuando sea necesario asegurando el cumplimiento de las normas de protección de datos.</li>
+      </ul>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">9. Autorización para el Tratamiento de los Datos Personales</h3>
+      <p>
+        La obtención de la autorización del Titular es necesaria para realizar el Tratamiento de los datos personales, salvo excepciones legales. Puede ser otorgada por escrito, de forma oral o mediante conductas inequívocas que indiquen el consentimiento del Titular, como enviar una hoja de vida para procesos de selección o ingresar a instalaciones con sistemas de videovigilancia.
+      </p>
+      <p>
+        La Ley 1581 de 2012 establece que no se requiere autorización en casos como solicitudes hechas por entidades públicas, órdenes judiciales, datos de naturaleza pública, urgencias médicas, tratamientos autorizados por ley para fines históricos, estadísticos o científicos, y datos del Registro Civil.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">10. Transferencia y Transmisión de los Datos Personales</h3>
+      <p>
+        LA EMPRESA llevará a cabo los procesos de transmisión o transferencia de los datos personales a terceros con los cuales mantiene relaciones operativas, contractuales o legales, necesarios para su funcionamiento o en conformidad con sus actividades económicas, implementando medidas para garantizar el cumplimiento de esta Política y las obligaciones legales. Cuando delegue el tratamiento a encargados dentro o fuera de Colombia, formalizará contratos de transmisión detallando los alcances, obligaciones y garantías de seguridad y confidencialidad.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">11. Derechos de los Titulares</h3>
+      <p>El artículo 8° de la Ley 1581 de 2012 establece los derechos del titular de los datos personales:</p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li>Conocer, actualizar y rectificar sus datos personales;</li>
+        <li>Solicitar prueba de la autorización otorgada, salvo cuando expresamente se exceptúe como requisito para el tratamiento;</li>
+        <li>Ser informado sobre el uso que se les dará a sus datos;</li>
+        <li>Presentar quejas ante la autoridad responsable de la protección de los datos (Superintendencia de Industria y Comercio);</li>
+        <li>Revocar la autorización y/o solicitar la supresión del dato en casos de incumplimiento de principios y derechos (no procederá si existe un deber legal o contractual que lo impida);</li>
+        <li>Acceder de forma gratuita a sus datos, pudiendo hacer consultas mensuales y ante modificaciones sustanciales en las directrices de tratamiento de la información.</li>
+      </ul>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">12. Deberes de la Empresa y de los Encargados del Tratamiento</h3>
+      <p>
+        <strong>RPIEDRAHÍTA AUDITORES &amp; ASOCIADOS S.A.S.</strong>, como Responsable del Tratamiento, y los Encargados designados (conforme a los artículos 17° y 18° de la Ley 1581 de 2012), cumplirán con: garantizar en todo tiempo el pleno y efectivo derecho de Hábeas Data; solicitar y conservar copia de la autorización; informar la finalidad de la recolección y los derechos del Titular; conservar la información bajo condiciones de seguridad; actualizar, rectificar o suprimir oportunamente los datos; suministrar a los Encargados únicamente datos autorizados y veraces; tramitar consultas y reclamos en los términos de ley; registrar las leyendas legales pertinentes ("reclamo en trámite" o "información en discusión judicial"); reportar eventuales incidentes de seguridad a la Superintendencia de Industria y Comercio; y cumplir las instrucciones de dicha autoridad.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">13. Legitimación y Lineamientos Internos</h3>
+      <p>
+        Los derechos establecidos por la Ley 1581 de 2012 pueden ser ejercidos por el Titular acreditando su identidad, sus causahabientes, su representante legal o su apoderado debidamente acreditado.
+      </p>
+      <p>
+        A nivel interno, la <strong>Gerencia Administrativa</strong> actúa como <strong>Oficial de Protección de Datos</strong>, supervisando el cumplimiento de controles de acceso restringido, confidencialidad de datos no públicos, cifrado en dispositivos autorizados, supervisión contractual de encargados, anonimización previa en procesos de publicidad y reporte oportuno de incidentes conforme al Decreto 090 de 2018.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">14. Procedimiento para Atender Peticiones, Consultas y Reclamos</h3>
+      <p>
+        Los titulares o sus causahabientes pueden ejercer sus derechos a conocer, actualizar, rectificar y suprimir datos o revocar la autorización otorgada a través de los siguientes canales oficiales habilitados:
+      </p>
+      <div class="overflow-hidden rounded-2xl border border-navy/15 bg-blanco-co">
+        <dl class="divide-y divide-navy/10 text-xs sm:text-sm">
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-black">Dirección y horario</dt>
+            <dd class="font-semibold text-black">Carrera 50 N° 52 – 22, Oficina 501, Edificio Bermora · Lunes a viernes de 8:00 a. m. a 12:30 p. m. y de 1:30 p. m. a 5:00 p. m.</dd>
+          </div>
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-black">Teléfono</dt>
+            <dd class="font-semibold text-black"><a href={firma.contacto.telefonoFijoHref} class="text-institu underline">{firma.contacto.telefonoFijo}</a></dd>
+          </div>
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-black">Correo electrónico</dt>
+            <dd class="font-semibold text-black"><a href={firma.contacto.emailHref} class="text-institu underline">{firma.contacto.email}</a></dd>
+          </div>
+          <div class="grid gap-1 px-4 py-2.5 sm:grid-cols-[12rem_1fr] sm:gap-4">
+            <dt class="font-bold text-black">Página web</dt>
+            <dd class="font-semibold text-black">www.rpiedrahita.co</dd>
+          </div>
+        </dl>
+      </div>
+      <p>
+        La solicitud debe dirigirse al Oficial de Tratamiento de Datos Personales (Oficina de la Gerencia Administrativa), indicando número de documento, nombre completo, datos de contacto, medio para recibir respuesta, descripción del motivo y derecho que desea ejercer, documentos soporte y firma.
+      </p>
+      <ul class="list-disc space-y-1.5 pl-5">
+        <li><strong>Consultas:</strong> Serán atendidas en un término máximo de diez <strong>(10)</strong> días hábiles desde su recepción. En caso de demora, se informarán las razones y se establecerá un nuevo plazo no superior a cinco <strong>(5)</strong> días hábiles.</li>
+        <li><strong>Reclamos:</strong> Serán atendidos en un plazo máximo de quince <strong>(15)</strong> días hábiles desde su recepción. En caso de demora, se notificarán los motivos y la nueva fecha límite no excederá los ocho <strong>(8)</strong> días hábiles siguientes al vencimiento del primer término. Si el reclamo está incompleto, se requerirá subsanarlo dentro de los cinco <strong>(5)</strong> días hábiles siguientes; transcurridos dos <strong>(2)</strong> meses sin respuesta del solicitante, se entenderá desistido.</li>
+      </ul>
+    </section>
+
+    <section class="space-y-3">
+      <h3 class="font-display text-base font-extrabold text-black">15. Registro Nacional de Bases de Datos y Vigencia</h3>
+      <p>
+        En cumplimiento del <strong>Decreto 090 de 2018</strong>, <strong>LA EMPRESA</strong>, en caso de estar legalmente obligada, realizará la inscripción individual de cada base de datos en el Registro Nacional de Bases de Datos (RNBD). Las bases de datos personales tendrán una vigencia correspondiente a la autorización para su tratamiento, a la finalidad específica y a las normas que regulen la materia.
+      </p>
+      <p class="rounded-2xl border border-institu/20 bg-institu/5 px-4 py-3 font-semibold text-black">
+        <strong>Vigencia:</strong> La presente política rige a partir del día dieciséis <strong>(16)</strong> de julio del año <strong>2025</strong>, dejando sin efecto las disposiciones anteriores en la materia. Firmada en Medellín, Antioquia, a los dieciocho <strong>(18)</strong> días del mes de julio del año <strong>2025</strong>.
+      </p>
+    </section>
+  </div>
+
+  <div class="flex justify-end border-t border-navy/10 bg-blanco-co px-6 py-4 sm:px-8">
+    <button type="button" data-close-policy class="btn-primary px-6 py-2.5 text-xs">
+      Cerrar documento
+    </button>
+  </div>
+</dialog>

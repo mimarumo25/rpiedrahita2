@@ -16,7 +16,7 @@ import { whatsappLink, firma } from '../data/sitio';
       {/* --- Tarjeta de datos --- */}
       <div class="contact-panel flex flex-col rounded-4xl bg-white/95 p-6 sm:p-9" data-reveal="left">
         <h3 class="font-display text-2xl font-extrabold text-black">Nuestra oficina</h3>
-        <p class="mt-2 text-black">Atendemos con cita previa para dedicarle todo nuestro tiempo.</p>
+        <p class="mt-2 font-medium text-black">Atendemos con cita previa para dedicarle todo nuestro tiempo.</p>
 
         <ul class="mt-7 space-y-5">
           <li class="flex gap-4">
@@ -25,9 +25,9 @@ import { whatsappLink, firma } from '../data/sitio';
             </span>
             <div>
               <p class="text-xs font-bold uppercase tracking-widest text-black">Dirección</p>
-              <p class="font-semibold text-black">{firma.contacto.direccionLinea1}</p>
-              <p class="text-sm text-black">{firma.contacto.direccionLinea2}</p>
-              <p class="text-sm text-black">{firma.contacto.ciudad}</p>
+              <p class="font-medium text-black">{firma.contacto.direccionLinea1}</p>
+              <p class="text-sm font-medium text-black">{firma.contacto.direccionLinea2}</p>
+              <p class="text-sm font-medium text-black">{firma.contacto.ciudad}</p>
             </div>
           </li>
           <li>
@@ -37,7 +37,7 @@ import { whatsappLink, firma } from '../data/sitio';
               </span>
               <div>
                 <p class="text-xs font-bold uppercase tracking-widest text-black">Teléfono fijo</p>
-                <p class="font-semibold text-black">{firma.contacto.telefonoFijo}</p>
+                <p class="font-medium text-black">{firma.contacto.telefonoFijo}</p>
               </div>
             </a>
           </li>
@@ -48,7 +48,7 @@ import { whatsappLink, firma } from '../data/sitio';
               </span>
               <div>
                 <p class="text-xs font-bold uppercase tracking-widest text-black">WhatsApp / Celular</p>
-                <p class="font-semibold text-black">{firma.contacto.whatsapp}</p>
+                <p class="font-medium text-black">{firma.contacto.whatsapp}</p>
               </div>
             </a>
           </li>
@@ -59,7 +59,7 @@ import { whatsappLink, firma } from '../data/sitio';
               </span>
               <div>
                 <p class="text-xs font-bold uppercase tracking-widest text-black">Correo electrónico</p>
-                <p class="font-semibold text-black break-all">{firma.contacto.email}</p>
+                <p class="font-medium text-black break-all">{firma.contacto.email}</p>
               </div>
             </a>
           </li>
@@ -73,7 +73,7 @@ import { whatsappLink, firma } from '../data/sitio';
                 href={red.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-xl border border-navy/15 bg-blanco-co px-4 py-2.5 text-sm font-semibold text-black transition hover:border-institu hover:bg-institu/5 hover:text-institu"
+                class="inline-flex items-center gap-2 rounded-xl border border-navy/15 bg-blanco-co px-4 py-2.5 text-sm font-medium text-black transition hover:border-institu hover:bg-institu/5 hover:text-institu"
               >
                 <Icon name={red.icono} class="h-5 w-5 text-institu" />
                 {red.nombre}

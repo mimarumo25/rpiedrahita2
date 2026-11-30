@@ -1,0 +1,733 @@
+---
+import { whatsappLink, recursosTributarios, indicadoresTributarios } from '../data/sitio';
+import { Icon } from 'astro-icon/components';
+
+const topeActivosCop = indicadoresTributarios.smlmv2025 * indicadoresTributarios.topeActivosRevisoriaSmlmv;
+const topeIngresosCop = indicadoresTributarios.smlmv2025 * indicadoresTributarios.topeIngresosRevisoriaSmlmv;
+const formatMiles = (val: number) =>
+  new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 }).format(val);
+const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
+---
+<section class="pb-16 pt-28 sm:pb-20 sm:pt-36">
+  <div class="container-rp">
+    <div class="mb-6">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-sm font-bold text-black transition hover:text-institu"
+      >
+        <Icon name="ph:arrow-left-bold" class="h-4 w-4 text-institu" />
+        Volver al inicio
+      </a>
+    </div>
+
+    <div class="rounded-4xl border border-navy/15 bg-white/95 p-6 shadow-soft backdrop-blur-xl sm:p-9">
+      <div class="flex flex-col justify-between gap-4 border-b border-navy/15 pb-6 lg:flex-row lg:items-end">
+        <div>
+          <span class="eyebrow">
+            <span class="h-2 w-2 rounded-full bg-coral" aria-hidden="true"></span>
+            Herramientas de consulta · Año de referencia {indicadoresTributarios.anioVigente}
+          </span>
+          <h1 class="mt-3 font-display text-fluid-xl font-extrabold leading-tight tracking-tight text-black">
+            Recursos y Calculadoras <span class="word-mark mark-turquesa">Tributarias {indicadoresTributarios.anioVigente}</span>
+          </h1>
+        </div>
+        <p class="max-w-xl text-sm font-medium leading-relaxed text-black sm:text-base">
+          Descargue nuestras publicaciones anuales de referencia {indicadoresTributarios.anioVigente} o utilice los simuladores interactivos con parámetros normativos vigentes y editables para apoyar el cumplimiento de su empresa.
+        </p>
+      </div>
+
+      {/* --- Nota destacada: Valores de referencia y marco normativo 2026 --- */}
+      <div
+        id="nota-referencia-2026"
+        role="note"
+        aria-label="Nota sobre valores de referencia y decretos del año 2026"
+        class="mt-7 rounded-3xl border-2 border-ambar-riesgo/60 bg-ambar-riesgo/15 p-5 text-black sm:p-6"
+      >
+        <div class="flex items-start gap-3.5">
+          <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-ambar-riesgo text-navy shadow-sm" aria-hidden="true">
+            <Icon name="ph:info-bold" class="h-5 w-5" />
+          </span>
+          <div class="min-w-0">
+            <h2 class="font-display text-lg font-extrabold text-black sm:text-xl">
+              Parámetros tributarios y laborales — Año de referencia {indicadoresTributarios.anioVigente}
+            </h2>
+            <p class="mt-1.5 text-sm font-medium leading-relaxed text-black">
+              Todas las herramientas, convertidores, topes y publicaciones dispuestos en esta sección utilizan como base los <strong class="font-semibold">valores oficiales de referencia del año {indicadoresTributarios.anioVigente}</strong> en Colombia, así como los indicadores del <strong class="font-semibold">año {indicadoresTributarios.anioAnterior}</strong> cuando la norma exige evaluar cifras al cierre del período inmediatamente anterior (UVT {indicadoresTributarios.anioAnterior}: <strong class="font-semibold">{formatCop(indicadoresTributarios.uvt2025)}</strong> según <strong class="font-semibold">{indicadoresTributarios.normaUvt2025}</strong>).
+            </p>
+          </div>
+        </div>
+
+        <dl class="mt-5 grid gap-3.5 border-t border-navy/15 pt-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-2xl border border-navy/10 bg-white px-4 py-3.5 shadow-sm">
+            <dt class="text-xs font-bold uppercase tracking-wider text-black">
+              UVT año {indicadoresTributarios.anioVigente}
+            </dt>
+            <dd class="mt-1 font-display text-xl font-extrabold tabular-nums text-black">
+              {formatCop(indicadoresTributarios.uvt2026)}
+            </dd>
+            <dd class="mt-1 text-xs font-medium text-institu">
+              {indicadoresTributarios.normaUvt2026}
+            </dd>
+          </div>
+
+          <div class="rounded-2xl border border-navy/10 bg-white px-4 py-3.5 shadow-sm">
+            <dt class="text-xs font-bold uppercase tracking-wider text-black">
+              Salario Mínimo (SMLMV) {indicadoresTributarios.anioVigente}
+            </dt>
+            <dd class="mt-1 font-display text-xl font-extrabold tabular-nums text-black">
+              {formatCop(indicadoresTributarios.smlmv2026)}
+            </dd>
+            <dd class="mt-1 text-xs font-medium text-institu">
+              {indicadoresTributarios.normaSmlmv2026}
+            </dd>
+          </div>
+
+          <div class="rounded-2xl border border-navy/10 bg-white px-4 py-3.5 shadow-sm">
+            <dt class="text-xs font-bold uppercase tracking-wider text-black">
+              Auxilio de Transporte {indicadoresTributarios.anioVigente}
+            </dt>
+            <dd class="mt-1 font-display text-xl font-extrabold tabular-nums text-black">
+              {formatCop(indicadoresTributarios.auxilioTransporte2026)}
+            </dd>
+            <dd class="mt-1 text-xs font-medium text-institu">
+              {indicadoresTributarios.normaAuxilio2026}
+            </dd>
+          </div>
+
+          <div class="rounded-2xl border border-navy/10 bg-white px-4 py-3.5 shadow-sm">
+            <dt class="text-xs font-bold uppercase tracking-wider text-black">
+              Salario Mínimo {indicadoresTributarios.anioAnterior} (base topes {indicadoresTributarios.anioVigente})
+            </dt>
+            <dd class="mt-1 font-display text-xl font-extrabold tabular-nums text-black">
+              {formatCop(indicadoresTributarios.smlmv2025)}
+            </dd>
+            <dd class="mt-1 text-xs font-medium text-institu">
+              {indicadoresTributarios.normaSmlmv2025}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      {/* --- Tarjetas PDF Descargables --- */}
+      <div id="publicaciones" class="mt-7 grid gap-5 md:grid-cols-2">
+        {recursosTributarios.map((recurso) => (
+          <a
+            href={recurso.href}
+            download={recurso.archivo}
+            style={`--acento: ${recurso.acento}`}
+            class="service-card group relative flex flex-col justify-between gap-5 overflow-hidden rounded-3xl border border-navy/15 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg sm:flex-row sm:items-center sm:p-7"
+          >
+            <div class="flex items-start gap-4">
+              <div class="service-icon flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm">
+                <Icon name={recurso.icono} class="h-6 w-6" />
+              </div>
+              <div>
+                <span class="inline-block rounded-full bg-navy/5 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-black">
+                  {recurso.etiqueta}
+                </span>
+                <h2 class="mt-1.5 font-display text-xl font-extrabold text-black group-hover:text-institu">
+                  {recurso.titulo}
+                </h2>
+                <p class="mt-1.5 text-sm font-medium leading-relaxed text-black">
+                  {recurso.descripcion}
+                </p>
+                <p class="mt-1.5 text-xs font-medium text-institu">
+                  Base normativa: {recurso.norma}
+                </p>
+              </div>
+            </div>
+
+            <span class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border-2 border-navy/15 bg-blanco-co px-4 py-2.5 text-xs font-bold text-black transition group-hover:border-institu group-hover:bg-institu group-hover:text-white sm:self-center">
+              Descargar PDF
+              <Icon name="ph:download-simple-bold" class="h-4 w-4" />
+            </span>
+          </a>
+        ))}
+      </div>
+
+      {/* --- Candado de Vigencia Automático + TRM en vivo con 2 decimales --- */}
+      <div class="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-institu/20 bg-blanco-co px-5 py-4">
+        <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-black sm:text-sm" id="estado-vigencia-indicadores">
+          <span class="inline-flex items-center gap-2">
+            <span id="badge-vigencia-dot" class="h-2.5 w-2.5 shrink-0 rounded-full bg-verde-est"></span>
+            <span id="texto-vigencia-indicadores" class="tabular-nums">
+              Parámetros precargados — Año {indicadoresTributarios.anioVigente}: UVT {indicadoresTributarios.anioVigente} {formatCop(indicadoresTributarios.uvt2026)} · SMLMV {indicadoresTributarios.anioAnterior} (base topes {indicadoresTributarios.anioVigente}) {formatCop(indicadoresTributarios.smlmv2025)}
+            </span>
+          </span>
+          <span
+            id="trm-live-pill"
+            hidden
+            class="inline-flex items-center gap-1.5 rounded-full border border-institu/30 bg-white px-3.5 py-1.5 text-xs font-semibold tabular-nums text-navy shadow-sm"
+          >
+            <Icon name="ph:currency-dollar-bold" class="h-4 w-4 text-verde-est" />
+            <span id="trm-live-text">TRM hoy: consultando Superfinanciera...</span>
+          </span>
+        </div>
+        <span class="text-xs font-medium text-black">
+          Puede editar manualmente el valor de la UVT o del SMLMV en cada herramienta
+        </span>
+      </div>
+
+      {/* --- Las 2 Herramientas: 1. Validador Revisoría Fiscal y 2. Convertidor UVT ↔ COP --- */}
+      <div id="simuladores" class="mt-6 grid gap-6 lg:grid-cols-2">
+        {/* Herramienta 1: Validador de Obligatoriedad de Revisoría Fiscal */}
+        <article
+          id="validador-revisoria"
+          class="service-card relative flex flex-col justify-between overflow-hidden rounded-3xl border border-navy/15 bg-white p-6 sm:p-7"
+          style="--acento: #6CB83F"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-verde-est/15 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-black">
+                <Icon name="ph:scales-duotone" class="h-4 w-4 text-verde-est" />
+                {indicadoresTributarios.normaRevisoriaTopes}
+              </span>
+              <span class="text-xs font-extrabold tabular-nums text-black">
+                Año {indicadoresTributarios.anioVigente} · 5.000 / 3.000 SMLMV ({indicadoresTributarios.anioAnterior})
+              </span>
+            </div>
+
+            <h3 class="mt-3 font-display text-xl font-extrabold text-black sm:text-2xl">
+              Compruebe si su empresa está obligada a tener Revisor Fiscal
+            </h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-black">
+              Valide la obligatoriedad para el <strong class="font-semibold">año {indicadoresTributarios.anioVigente}</strong> verificando si los activos o ingresos brutos al 31 de diciembre de <strong class="font-semibold">{indicadoresTributarios.anioAnterior}</strong> igualan o superan los topes legales calculados con el SMLMV {indicadoresTributarios.anioAnterior} ({indicadoresTributarios.normaSmlmv2025}).
+            </p>
+
+            <div class="mt-5 space-y-4">
+              <div class="grid gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label for="rf-tipo-sociedad" class="block text-xs font-semibold text-black sm:text-sm">
+                    Tipo de sociedad (vigencia {indicadoresTributarios.anioVigente})
+                  </label>
+                  <select
+                    id="rf-tipo-sociedad"
+                    class="mt-1.5 w-full rounded-xl border border-navy/25 bg-blanco-co px-3.5 py-2.5 text-sm font-medium text-black focus:border-institu focus:outline-none"
+                  >
+                    <option value="topes">S.A.S. / Ltda. / Otra (Por topes {indicadoresTributarios.anioVigente})</option>
+                    <option value="obligada">Sociedad Anónima (S.A.) / Sucursal extranjera (Art. 203 C. de Co.)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="rf-smlmv-base" class="block text-xs font-semibold text-black sm:text-sm">
+                    Salario Mínimo {indicadoresTributarios.anioAnterior} ($) <span class="font-medium text-institu">(editable)</span>
+                  </label>
+                  <div class="relative mt-1.5">
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-bold text-black">$</span>
+                    <input
+                      id="rf-smlmv-base"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      value={formatMiles(indicadoresTributarios.smlmv2025)}
+                      class="w-full rounded-xl border border-navy/25 bg-blanco-co py-2.5 pl-7 pr-14 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
+                    />
+                    <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">COP</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label for="rf-activos" class="block text-xs font-semibold text-black sm:text-sm">
+                    Activos brutos a 31 de dic. de {indicadoresTributarios.anioAnterior} ($)
+                  </label>
+                  <div class="relative mt-1.5">
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-bold text-black">$</span>
+                    <input
+                      id="rf-activos"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="Ej: 7.500.000.000"
+                      class="w-full rounded-xl border border-navy/25 bg-white py-2.5 pl-7 pr-14 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
+                    />
+                    <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">COP</span>
+                  </div>
+                  <span id="rf-tope-activos-label" class="mt-1.5 block text-xs font-medium tabular-nums text-black">
+                    Tope {indicadoresTributarios.anioVigente} (5.000 SMLMV {indicadoresTributarios.anioAnterior}): {formatCop(topeActivosCop)}
+                  </span>
+                </div>
+
+                <div>
+                  <label for="rf-ingresos" class="block text-xs font-semibold text-black sm:text-sm">
+                    Ingresos brutos cierre año {indicadoresTributarios.anioAnterior} ($)
+                  </label>
+                  <div class="relative mt-1.5">
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-bold text-black">$</span>
+                    <input
+                      id="rf-ingresos"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="Ej: 4.500.000.000"
+                      class="w-full rounded-xl border border-navy/25 bg-white py-2.5 pl-7 pr-14 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
+                    />
+                    <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">COP</span>
+                  </div>
+                  <span id="rf-tope-ingresos-label" class="mt-1.5 block text-xs font-medium tabular-nums text-black">
+                    Tope {indicadoresTributarios.anioVigente} (3.000 SMLMV {indicadoresTributarios.anioAnterior}): {formatCop(topeIngresosCop)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="rf-resultado-box" class="mt-5 rounded-2xl border border-navy/15 bg-blanco-co p-4 tabular-nums">
+            <p id="rf-resultado-titulo" class="font-display text-sm font-bold text-black sm:text-base">
+              Ingrese los activos o ingresos brutos del año {indicadoresTributarios.anioAnterior} para comprobar
+            </p>
+            <p id="rf-resultado-detalle" class="mt-1.5 text-xs font-medium leading-relaxed text-black sm:text-sm">
+              Para el año {indicadoresTributarios.anioVigente}, si los activos brutos al cierre de {indicadoresTributarios.anioAnterior} igualan o superan 5.000 SMLMV ({formatCop(topeActivosCop)}) o los ingresos brutos de {indicadoresTributarios.anioAnterior} igualan o superan 3.000 SMLMV ({formatCop(topeIngresosCop)}), su empresa está obligada a tener Revisor Fiscal ({indicadoresTributarios.normaRevisoriaTopes}).
+            </p>
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener"
+              class="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-institu underline decoration-institu/60 underline-offset-4 hover:text-navy sm:text-sm"
+            >
+              Consultar o cotizar Revisoría Fiscal con RPiedrahíta
+              <Icon name="ph:arrow-up-right-bold" class="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </article>
+
+        {/* Herramienta 2: Convertidor UVT ↔ Pesos Colombianos (COP) */}
+        <article
+          id="convertidor-uvt"
+          class="service-card relative flex flex-col justify-between overflow-hidden rounded-3xl border border-navy/15 bg-white p-6 sm:p-7"
+          style="--acento: #00B0F0"
+        >
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-turquesa/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-black">
+                <Icon name="ph:calculator-duotone" class="h-4 w-4 text-institu" />
+                Convertidor Tributario · Año {indicadoresTributarios.anioVigente}
+              </span>
+              <span class="text-xs font-semibold text-black">
+                Res. DIAN 000238 y Dto. 0572 de 2025
+              </span>
+            </div>
+
+            <h3 class="mt-3 font-display text-xl font-extrabold text-black sm:text-2xl">
+              Convertidor de UVT {indicadoresTributarios.anioVigente} a Pesos (COP) y Topes Clave
+            </h3>
+            <p class="mt-2 text-sm font-medium leading-relaxed text-black">
+              Convierta cualquier cifra entre Unidades de Valor Tributario (UVT) y pesos colombianos con la <strong class="font-semibold">UVT oficial {indicadoresTributarios.anioVigente} ({formatCop(indicadoresTributarios.uvt2026)})</strong> fijada mediante la {indicadoresTributarios.normaUvt2026}.
+            </p>
+
+            <div class="mt-5 space-y-4">
+              <div class="grid gap-3.5 sm:grid-cols-3">
+                <div>
+                  <label for="uvt-valor-unitario" class="block text-xs font-semibold text-black sm:text-sm">
+                    UVT {indicadoresTributarios.anioVigente} ($) <span class="font-medium text-institu">(editable)</span>
+                  </label>
+                  <div class="relative mt-1.5">
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-bold text-black">$</span>
+                    <input
+                      id="uvt-valor-unitario"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      value={formatMiles(indicadoresTributarios.uvt2026)}
+                      class="w-full rounded-xl border border-navy/25 bg-blanco-co py-2.5 pl-7 pr-13 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
+                    />
+                    <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">COP</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="uvt-input-cantidad" class="block text-xs font-semibold text-black sm:text-sm">
+                    Cantidad en UVT ({indicadoresTributarios.anioVigente})
+                  </label>
+                  <div class="relative mt-1.5">
+                    <input
+                      id="uvt-input-cantidad"
+                      type="text"
+                      inputmode="decimal"
+                      autocomplete="off"
+                      value="10"
+                      class="w-full rounded-xl border border-navy/25 bg-white py-2.5 pl-3.5 pr-13 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
+                    />
+                    <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">UVT</span>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="uvt-input-pesos" class="block text-xs font-semibold text-black sm:text-sm">
+                    Equivalente COP ({indicadoresTributarios.anioVigente})
+                  </label>
+                  <div class="relative mt-1.5">
+                    <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-bold text-black">$</span>
+                    <input
+                      id="uvt-input-pesos"
+                      type="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      value={formatMiles(indicadoresTributarios.uvt2026 * 10)}
+                      class="w-full rounded-xl border border-navy/25 bg-white py-2.5 pl-7 pr-13 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
+                    />
+                    <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">COP</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-xs font-bold uppercase tracking-wider text-black">
+                  Topes frecuentes año {indicadoresTributarios.anioVigente} (clic para calcular):
+                </span>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    data-uvt-preset="10"
+                    data-uvt-label={`Sanción mínima DIAN ${indicadoresTributarios.anioVigente} (10 UVT · Art. 639 E.T.)`}
+                    class="rounded-full border border-navy/20 bg-blanco-co px-3 py-1.5 text-xs font-medium text-black transition hover:border-institu hover:bg-institu hover:text-white"
+                  >
+                    10 UVT · Sanción mínima {indicadoresTributarios.anioVigente}
+                  </button>
+                  <button
+                    type="button"
+                    data-uvt-preset="2"
+                    data-uvt-label={`Base mínima Retefuente Servicios ${indicadoresTributarios.anioVigente} (2 UVT · Decreto 0572 de 2025)`}
+                    class="rounded-full border border-navy/20 bg-blanco-co px-3 py-1.5 text-xs font-medium text-black transition hover:border-institu hover:bg-institu hover:text-white"
+                  >
+                    2 UVT · Base Servicios {indicadoresTributarios.anioVigente}
+                  </button>
+                  <button
+                    type="button"
+                    data-uvt-preset="10"
+                    data-uvt-label={`Base mínima Retefuente Compras ${indicadoresTributarios.anioVigente} (10 UVT · Decreto 0572 de 2025)`}
+                    class="rounded-full border border-navy/20 bg-blanco-co px-3 py-1.5 text-xs font-medium text-black transition hover:border-institu hover:bg-institu hover:text-white"
+                  >
+                    10 UVT · Base Compras {indicadoresTributarios.anioVigente}
+                  </button>
+                  <button
+                    type="button"
+                    data-uvt-preset="1400"
+                    data-uvt-label={`Tope Ingresos / Consumos Renta PN ${indicadoresTributarios.anioVigente} (1.400 UVT · Arts. 592–594-3 E.T.)`}
+                    class="rounded-full border border-navy/20 bg-blanco-co px-3 py-1.5 text-xs font-medium text-black transition hover:border-institu hover:bg-institu hover:text-white"
+                  >
+                    1.400 UVT · Tope Ingresos Renta
+                  </button>
+                  <button
+                    type="button"
+                    data-uvt-preset="4500"
+                    data-uvt-label={`Tope Patrimonio Bruto Renta PN ${indicadoresTributarios.anioVigente} (4.500 UVT · Art. 592 E.T.)`}
+                    class="rounded-full border border-navy/20 bg-blanco-co px-3 py-1.5 text-xs font-medium text-black transition hover:border-institu hover:bg-institu hover:text-white"
+                  >
+                    4.500 UVT · Tope Patrimonio
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-navy/15 bg-blanco-co p-4">
+            <p id="uvt-resultado-concepto" class="text-xs font-bold uppercase tracking-wider text-institu">
+              Sanción mínima DIAN {indicadoresTributarios.anioVigente} (10 UVT · Art. 639 E.T.)
+            </p>
+            <p id="uvt-resultado-valor" class="mt-1 font-display text-2xl font-extrabold tabular-nums text-black">
+              10 UVT = {formatCop(indicadoresTributarios.uvt2026 * 10)}
+            </p>
+            <p class="mt-1.5 text-xs font-medium text-black sm:text-sm">
+              Fórmula año {indicadoresTributarios.anioVigente}: <span id="uvt-formula-detalle" class="font-semibold tabular-nums">10 UVT × {formatCop(indicadoresTributarios.uvt2026)}</span> ({indicadoresTributarios.normaUvt2026})
+            </p>
+          </div>
+        </article>
+      </div>
+
+      {/* --- Aviso de responsabilidad sobre el uso de calculadoras y herramientas --- */}
+      <aside
+        id="aviso-responsabilidad"
+        aria-label="Aviso de responsabilidad sobre el uso de calculadoras y herramientas"
+        class="mt-8 rounded-3xl border border-navy/20 bg-blanco-co p-5 text-black sm:p-6"
+      >
+        <div class="flex items-start gap-3.5">
+          <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-navy text-white shadow-sm" aria-hidden="true">
+            <Icon name="ph:warning-circle-bold" class="h-5 w-5 text-ambar-riesgo" />
+          </span>
+          <div class="space-y-2 text-xs font-medium leading-relaxed text-black sm:text-sm">
+            <h2 class="font-display text-base font-extrabold text-black sm:text-lg">
+              Aviso de responsabilidad sobre el uso de calculadoras y herramientas
+            </h2>
+            <p>
+              Las calculadoras, el convertidor tributario, la consulta de TRM y las publicaciones descargables (<strong class="font-semibold">Calendario Tributario {indicadoresTributarios.anioVigente}</strong> y <strong class="font-semibold">Cartilla Tributaria {indicadoresTributarios.anioVigente}</strong>) dispuestos por <strong class="font-semibold">RPIEDRAHÍTA AUDITORES &amp; ASOCIADOS S.A.S.</strong> tienen carácter estrictamente <strong class="font-semibold">informativo, orientativo y de referencia general</strong>. Sus resultados dependen de las cifras ingresadas por el usuario y de parámetros normativos generales vigentes para el año {indicadoresTributarios.anioVigente}.
+            </p>
+            <p>
+              En consecuencia, la información y los cálculos aquí obtenidos <strong class="font-semibold">no constituyen asesoría contable, tributaria, financiera ni jurídica, ni reemplazan el concepto profesional o el dictamen de Revisoría Fiscal</strong> frente a situaciones particulares, regímenes especiales, disposiciones estatutarias o cambios normativos posteriores. <strong class="font-semibold">RPIEDRAHÍTA AUDITORES &amp; ASOCIADOS S.A.S.</strong> no asume responsabilidad por decisiones económicas, tributarias o administrativas adoptadas exclusivamente con base en el uso de estas herramientas sin validación previa y personalizada con nuestros especialistas.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href={whatsappLink} target="_blank" rel="noopener" class="btn-coral">
+          <Icon name="ph:whatsapp-logo-fill" class="h-5 w-5" />
+          Conversemos sobre su empresa
+        </a>
+        <a href="/#servicios" class="btn-ghost">
+          Ver nuestros servicios
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const milesFormatter = new Intl.NumberFormat('es-CO', {
+    maximumFractionDigits: 0,
+  });
+
+  const uvtFormatter = new Intl.NumberFormat('es-CO', {
+    maximumFractionDigits: 2,
+  });
+
+  const trmFormatter = new Intl.NumberFormat('es-CO', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  const formatCop = (val: number) => `$ ${milesFormatter.format(Math.round(val))} COP`;
+
+  function parseCopInput(el: HTMLInputElement | null): number {
+    if (!el) return 0;
+    const digits = el.value.replace(/\D+/g, '');
+    return digits ? Number(digits) : 0;
+  }
+
+  function parseUvtInput(el: HTMLInputElement | null): number {
+    if (!el) return 0;
+    const raw = el.value.trim();
+    if (!raw) return 0;
+    if (raw.includes(',')) {
+      const normalized = raw.replace(/\./g, '').replace(',', '.').replace(/[^\d.]/g, '');
+      return Number(normalized) || 0;
+    }
+    if (/^\d+\.\d{1,2}$/.test(raw)) {
+      return Number(raw) || 0;
+    }
+    const digits = raw.replace(/\D+/g, '');
+    return digits ? Number(digits) : 0;
+  }
+
+  function formatCopInput(el: HTMLInputElement | null, allowEmpty = true) {
+    if (!el) return;
+    const raw = el.value;
+    const selEnd = el.selectionStart ?? raw.length;
+    const digitsRight = raw.slice(selEnd).replace(/\D+/g, '').length;
+    const digits = raw.replace(/\D+/g, '');
+    if (!digits && allowEmpty) {
+      el.value = '';
+      return;
+    }
+    const formatted = milesFormatter.format(Number(digits || 0));
+    if (el.value === formatted) return;
+    el.value = formatted;
+    if (document.activeElement === el && typeof el.setSelectionRange === 'function') {
+      let seenRight = 0;
+      let pos = formatted.length;
+      while (pos > 0 && seenRight < digitsRight) {
+        pos--;
+        if (/\d/.test(formatted[pos])) seenRight++;
+      }
+      el.setSelectionRange(pos, pos);
+    }
+  }
+
+  function formatUvtInputEl(el: HTMLInputElement | null) {
+    if (!el) return;
+    const raw = el.value;
+    if (!raw.trim()) return;
+    if (raw.endsWith(',') || /,\d?0*$/.test(raw)) return;
+    const val = parseUvtInput(el);
+    const formatted = uvtFormatter.format(val);
+    if (el.value !== formatted) {
+      el.value = formatted;
+    }
+  }
+
+  // Elementos del Validador de Revisoría Fiscal
+  const rfTipo = document.getElementById('rf-tipo-sociedad') as HTMLSelectElement | null;
+  const rfSmlmv = document.getElementById('rf-smlmv-base') as HTMLInputElement | null;
+  const rfActivos = document.getElementById('rf-activos') as HTMLInputElement | null;
+  const rfIngresos = document.getElementById('rf-ingresos') as HTMLInputElement | null;
+  const rfTopeActivosLabel = document.getElementById('rf-tope-activos-label');
+  const rfTopeIngresosLabel = document.getElementById('rf-tope-ingresos-label');
+  const rfResultadoBox = document.getElementById('rf-resultado-box');
+  const rfResultadoTitulo = document.getElementById('rf-resultado-titulo');
+  const rfResultadoDetalle = document.getElementById('rf-resultado-detalle');
+
+  // Elementos del Convertidor UVT
+  const uvtUnitario = document.getElementById('uvt-valor-unitario') as HTMLInputElement | null;
+  const uvtCantidad = document.getElementById('uvt-input-cantidad') as HTMLInputElement | null;
+  const uvtPesos = document.getElementById('uvt-input-pesos') as HTMLInputElement | null;
+  const uvtConcepto = document.getElementById('uvt-resultado-concepto');
+  const uvtValor = document.getElementById('uvt-resultado-valor');
+  const uvtFormula = document.getElementById('uvt-formula-detalle');
+  const uvtPresets = document.querySelectorAll('[data-uvt-preset]');
+
+  // Elementos del Candado de Vigencia
+  const dotVigencia = document.getElementById('badge-vigencia-dot');
+  const textoVigencia = document.getElementById('texto-vigencia-indicadores');
+
+  function actualizarRevisoria() {
+    if (!rfSmlmv || !rfTipo || !rfResultadoTitulo || !rfResultadoDetalle || !rfResultadoBox) return;
+    const smlmv = Math.max(0, parseCopInput(rfSmlmv));
+    const topeActivos = smlmv * 5000;
+    const topeIngresos = smlmv * 3000;
+
+    if (rfTopeActivosLabel) rfTopeActivosLabel.textContent = `Tope 2026 (5.000 SMLMV 2025): ${formatCop(topeActivos)}`;
+    if (rfTopeIngresosLabel) rfTopeIngresosLabel.textContent = `Tope 2026 (3.000 SMLMV 2025): ${formatCop(topeIngresos)}`;
+
+    if (rfTipo.value === 'obligada') {
+      rfResultadoBox.className = 'mt-5 rounded-2xl border border-coral/40 bg-coral/10 p-4 tabular-nums';
+      rfResultadoTitulo.textContent = 'SÍ está obligada a tener Revisor Fiscal por naturaleza jurídica';
+      rfResultadoDetalle.textContent =
+        'Por disposición del artículo 203 del Código de Comercio, todas las Sociedades Anónimas (S.A.) y las sucursales de compañías extranjeras deben contar con Revisor Fiscal en 2026 sin importar su nivel de activos o ingresos.';
+      return;
+    }
+
+    const hasActivos = Boolean(rfActivos?.value.replace(/\D+/g, ''));
+    const hasIngresos = Boolean(rfIngresos?.value.replace(/\D+/g, ''));
+    const activos = parseCopInput(rfActivos);
+    const ingresos = parseCopInput(rfIngresos);
+
+    if (!hasActivos && !hasIngresos) {
+      rfResultadoBox.className = 'mt-5 rounded-2xl border border-navy/15 bg-blanco-co p-4 tabular-nums';
+      rfResultadoTitulo.textContent = 'Ingrese los activos o ingresos brutos del año 2025 para comprobar';
+      rfResultadoDetalle.textContent = `Para el año 2026, si los activos brutos al cierre de 2025 igualan o superan 5.000 SMLMV (${formatCop(topeActivos)}) o los ingresos brutos de 2025 igualan o superan 3.000 SMLMV (${formatCop(topeIngresos)}), está obligada a tener Revisor Fiscal (Ley 43 de 1990, Art. 13, Par. 2°).`;
+      return;
+    }
+
+    const superaActivos = topeActivos > 0 && hasActivos && activos >= topeActivos;
+    const superaIngresos = topeIngresos > 0 && hasIngresos && ingresos >= topeIngresos;
+
+    if (superaActivos || superaIngresos) {
+      rfResultadoBox.className = 'mt-5 rounded-2xl border border-coral/40 bg-coral/10 p-4 tabular-nums';
+      rfResultadoTitulo.textContent = 'SÍ está obligada a tener Revisor Fiscal en 2026 (Ley 43 de 1990, Art. 13)';
+      const motivos = [];
+      if (superaActivos) motivos.push(`sus activos de 2025 (${formatCop(activos)}) igualan o superan los 5.000 SMLMV (${formatCop(topeActivos)})`);
+      if (superaIngresos) motivos.push(`sus ingresos de 2025 (${formatCop(ingresos)}) igualan o superan los 3.000 SMLMV (${formatCop(topeIngresos)})`);
+      rfResultadoDetalle.textContent = `De acuerdo con los valores ingresados, ${motivos.join(' y ')}. Resultado orientativo sujeto a verificación profesional.`;
+    } else {
+      rfResultadoBox.className = 'mt-5 rounded-2xl border border-verde-est/40 bg-verde-est/10 p-4 tabular-nums';
+      rfResultadoTitulo.textContent = 'No supera los topes generales de obligatoriedad para 2026 (Ley 43 de 1990)';
+      rfResultadoDetalle.textContent = `Sus activos e ingresos de 2025 están por debajo de 5.000 SMLMV (${formatCop(topeActivos)}) y 3.000 SMLMV (${formatCop(topeIngresos)}). Verifique si sus estatutos sociales o una norma especial de su sector exigen Revisoría Fiscal.`;
+    }
+  }
+
+  function actualizarDesdeUvt(labelCustom?: string) {
+    if (!uvtUnitario || !uvtCantidad || !uvtPesos || !uvtValor || !uvtFormula) return;
+    const valorUvt = Math.max(1, parseCopInput(uvtUnitario));
+    const cantidad = Math.max(0, parseUvtInput(uvtCantidad));
+    const totalPesos = Math.round(cantidad * valorUvt);
+    uvtPesos.value = milesFormatter.format(totalPesos);
+    if (uvtConcepto && labelCustom) uvtConcepto.textContent = labelCustom;
+    else if (uvtConcepto && !labelCustom) uvtConcepto.textContent = 'Convertidor directo UVT 2026 a Pesos (COP)';
+    const uvtFormatted = uvtFormatter.format(cantidad);
+    uvtValor.textContent = `${uvtFormatted} UVT = ${formatCop(totalPesos)}`;
+    uvtFormula.textContent = `${uvtFormatted} UVT × ${formatCop(valorUvt)}`;
+  }
+
+  function actualizarDesdePesos() {
+    if (!uvtUnitario || !uvtCantidad || !uvtPesos || !uvtValor || !uvtFormula) return;
+    const valorUvt = Math.max(1, parseCopInput(uvtUnitario) || 1);
+    const totalPesos = Math.max(0, parseCopInput(uvtPesos));
+    const cantidad = Number((totalPesos / valorUvt).toFixed(2));
+    const uvtFormatted = uvtFormatter.format(cantidad);
+    uvtCantidad.value = uvtFormatted;
+    if (uvtConcepto) uvtConcepto.textContent = 'Convertidor directo Pesos (COP) a UVT 2026';
+    uvtValor.textContent = `${formatCop(totalPesos)} = ${uvtFormatted} UVT`;
+    uvtFormula.textContent = `${formatCop(totalPesos)} ÷ ${formatCop(valorUvt)}`;
+  }
+
+  rfTipo?.addEventListener('change', actualizarRevisoria);
+
+  [rfSmlmv, rfActivos, rfIngresos].forEach((el) => {
+    const handler = () => {
+      formatCopInput(el, true);
+      actualizarRevisoria();
+    };
+    el?.addEventListener('input', handler);
+    el?.addEventListener('change', handler);
+  });
+
+  uvtUnitario?.addEventListener('input', () => {
+    formatCopInput(uvtUnitario, true);
+    actualizarDesdeUvt();
+  });
+  uvtCantidad?.addEventListener('input', () => {
+    formatUvtInputEl(uvtCantidad);
+    actualizarDesdeUvt();
+  });
+  uvtCantidad?.addEventListener('change', () => {
+    formatUvtInputEl(uvtCantidad);
+    actualizarDesdeUvt();
+  });
+  uvtPesos?.addEventListener('input', () => {
+    formatCopInput(uvtPesos, true);
+    actualizarDesdePesos();
+  });
+
+  uvtPresets.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = btn.getAttribute('data-uvt-preset');
+      const label = btn.getAttribute('data-uvt-label') || '';
+      if (preset && uvtCantidad) {
+        uvtCantidad.value = uvtFormatter.format(Number(preset));
+        actualizarDesdeUvt(label);
+      }
+    });
+  });
+
+  // Cargar /indicadores.json y validar vigencia contra el año actual del navegador
+  fetch('/indicadores.json')
+    .then((res) => (res.ok ? res.json() : null))
+    .then((data) => {
+      if (!data) return;
+      if (uvtUnitario && data.uvt) uvtUnitario.value = milesFormatter.format(Number(data.uvt));
+      if (rfSmlmv && data.smlmvAnioAnterior) rfSmlmv.value = milesFormatter.format(Number(data.smlmvAnioAnterior));
+      actualizarRevisoria();
+      actualizarDesdeUvt(`Sanción mínima DIAN ${data.anioVigente || 2026} (10 UVT · Art. 639 E.T.)`);
+
+      const currentYear = new Date().getFullYear();
+      const anioConfig = Number(data.anioVigente) || 2026;
+      if (textoVigencia && dotVigencia) {
+        if (currentYear > anioConfig) {
+          dotVigencia.className = 'h-2.5 w-2.5 shrink-0 rounded-full bg-ambar-riesgo';
+          textoVigencia.textContent = `Nota: Parámetros base del año ${anioConfig}. Verifique o edite manualmente en las casillas el valor de la UVT y del SMLMV vigentes en ${currentYear}.`;
+        } else {
+          dotVigencia.className = 'h-2.5 w-2.5 shrink-0 rounded-full bg-verde-est';
+          textoVigencia.textContent = `Parámetros precargados — Año ${anioConfig}: UVT ${anioConfig} ${formatCop(data.uvt)} · SMLMV ${data.anioAnterior} (base topes ${anioConfig}) ${formatCop(data.smlmvAnioAnterior)}`;
+        }
+      }
+    })
+    .catch(() => {});
+
+  // Consultar TRM oficial en tiempo real con separador de miles y exactamente dos (2) decimales
+  const trmPill = document.getElementById('trm-live-pill');
+  const trmText = document.getElementById('trm-live-text');
+  fetch('https://www.datos.gov.co/resource/32sa-8pi3.json?$limit=1&$order=vigenciadesde%20DESC')
+    .then((res) => (res.ok ? res.json() : Promise.reject()))
+    .then((rows) => {
+      const row = Array.isArray(rows) ? rows[0] : null;
+      const valor = row ? Number(row.valor) : 0;
+      if (valor > 0 && trmPill && trmText) {
+        trmText.textContent = `TRM Oficial Superfinanciera: $ ${trmFormatter.format(valor)} COP/USD`;
+        trmPill.hidden = false;
+      }
+    })
+    .catch(() => {
+      fetch('https://co.dolarapi.com/v1/trm')
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const valor = data ? Number(data.valor) : 0;
+          if (valor > 0 && trmPill && trmText) {
+            trmText.textContent = `TRM Oficial hoy: $ ${trmFormatter.format(valor)} COP/USD`;
+            trmPill.hidden = false;
+          }
+        })
+        .catch(() => {});
+    });
+</script>

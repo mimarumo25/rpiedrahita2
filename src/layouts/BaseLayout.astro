@@ -12,10 +12,24 @@ import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import MotionControl from '../components/MotionControl.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
 
-const title = 'RPiedrahíta | Revisoría Fiscal, Auditoría y Outsourcing Contable en Medellín';
-const description = 'Firma con más de +42 años de trayectoria en Medellín, Colombia. Revisoría fiscal, auditoría externa e interna, outsourcing contable, gestión tributaria y BPO de nómina. Miembro de LEA Global.';
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const defaultTitle = 'RPiedrahíta | Revisoría Fiscal, Auditoría y Outsourcing Contable en Medellín';
+const defaultDescription = 'Firma con más de +42 años de trayectoria en Medellín, Colombia. Revisoría fiscal, auditoría externa e interna, outsourcing contable, gestión tributaria y BPO de nómina. Miembro de LEA Global.';
+
+const {
+  title = defaultTitle,
+  description = defaultDescription,
+  canonicalPath = '/',
+} = Astro.props;
+
 const keywords = 'revisoría fiscal Medellín, auditoría externa Medellín, auditoría interna Colombia, outsourcing contable Medellín, gestión tributaria, BPO de nómina Colombia, control interno, debida diligencia, contadores públicos Medellín, RPiedrahíta, LEA Global Colombia';
-const canonical = new URL('/', Astro.site).toString();
+const siteRoot = new URL('/', Astro.site).toString();
+const canonical = new URL(canonicalPath, Astro.site).toString();
 const logoUrl = new URL('/logotipo.png', Astro.site).toString();
 const socialImage = await getImage({ src: oficinas, width: 1200, format: 'jpg', quality: 82 });
 const imageUrl = new URL(socialImage.src, Astro.site).toString();
@@ -26,11 +40,11 @@ const structuredData = {
   '@graph': [
     {
       '@type': ['AccountingService', 'ProfessionalService', 'LocalBusiness'],
-      '@id': `${canonical}#organization`,
+      '@id': `${siteRoot}#organization`,
       name: firma.nombreCompleto,
       alternateName: ['RPiedrahíta', 'RPiedrahíta Contadores Públicos', 'RPiedrahíta Auditores & Asociados'],
-      description,
-      url: canonical,
+      description: defaultDescription,
+      url: siteRoot,
       logo: {
         '@type': 'ImageObject',
         url: logoUrl,
@@ -110,12 +124,12 @@ const structuredData = {
           position: idx + 1,
           itemOffered: {
             '@type': 'Service',
-            '@id': `${canonical}#${servicio.slug}`,
+            '@id': `${siteRoot}#${servicio.slug}`,
             name: servicio.titulo,
             description: servicio.resumen.replace(/\s+/g, ' ').trim(),
-            url: `${canonical}#${servicio.slug}`,
+            url: `${siteRoot}#${servicio.slug}`,
             provider: {
-              '@id': `${canonical}#organization`,
+              '@id': `${siteRoot}#organization`,
             },
             areaServed: {
               '@type': 'Country',
@@ -132,20 +146,20 @@ const structuredData = {
         },
         reviewBody: t.cita,
         itemReviewed: {
-          '@id': `${canonical}#organization`,
+          '@id': `${siteRoot}#organization`,
         },
       })),
     },
     {
       '@type': 'WebSite',
-      '@id': `${canonical}#website`,
-      url: canonical,
+      '@id': `${siteRoot}#website`,
+      url: siteRoot,
       name: firma.nombre,
       alternateName: firma.nombreCompleto,
-      description,
+      description: defaultDescription,
       inLanguage: 'es-CO',
       publisher: {
-        '@id': `${canonical}#organization`,
+        '@id': `${siteRoot}#organization`,
       },
     },
     {
@@ -156,10 +170,10 @@ const structuredData = {
       description,
       inLanguage: 'es-CO',
       isPartOf: {
-        '@id': `${canonical}#website`,
+        '@id': `${siteRoot}#website`,
       },
       about: {
-        '@id': `${canonical}#organization`,
+        '@id': `${siteRoot}#organization`,
       },
       primaryImageOfPage: {
         '@type': 'ImageObject',

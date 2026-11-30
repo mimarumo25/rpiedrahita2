@@ -1,13 +1,13 @@
-import imagenTrabajo from '../assets/trabajo-negocios.png';
+import imagenEquipo from '../assets/equipo-rpiedrahita.jpg';
 
 export const firma = {
   nombre: 'RPiedrahíta',
   nombreCompleto: 'RPIEDRAHÍTA AUDITORES & ASOCIADOS S.A.S.',
   anosExperiencia: 42,
-  /** Imagen de referencia; reemplazar el archivo importado para cambiarla. */
+  /** Fotografía oficial del equipo humano de la firma. */
   imagenNosotros: {
-    src: imagenTrabajo,
-    alt: 'Imagen de referencia: profesionales colaborando en la revisión de documentos financieros en una oficina luminosa',
+    src: imagenEquipo,
+    alt: 'Equipo profesional y directivo de la firma RPIEDRAHÍTA AUDITORES & ASOCIADOS S.A.S.',
   },
   presentacion: [
     'Con más de cuarenta y dos (42) años de trayectoria profesional en la firma RPIEDRAHÍTA AUDITORES & ASOCIADOS S.A.S., acompañamos a las administraciones de las empresas en el Procesamiento Integral de la Contabilidad, Gestión de los Impuestos, BPO de Nómina, Revisoría Fiscal, Debida Diligencia, Auditoría Externa e Interna, con independencia, rigor técnico y visión estratégica.',
@@ -47,22 +47,24 @@ export const whatsappLink = `${firma.contacto.whatsappHref}?text=${encodeURIComp
 
 export const recursosTributarios = [
   {
-    titulo: 'Calendario Tributario',
-    descripcion: 'Consulte y descargue las fechas clave y plazos de vencimiento de las obligaciones tributarias vigentes en Colombia.',
+    titulo: 'Calendario Tributario 2026',
+    descripcion: 'Consulte y descargue las fechas clave y plazos de vencimiento de las obligaciones tributarias nacionales para el año 2026 en Colombia.',
+    norma: 'Decreto 2229 del 22 de diciembre de 2023 (DUR 1625 de 2016)',
     href: '/CALENDARIO_rp.pdf',
     archivo: 'CALENDARIO_rp.pdf',
     icono: 'ph:calendar-check-duotone',
     acento: '#0070C0',
-    etiqueta: 'PDF Descargable',
+    etiqueta: 'PDF Descargable · Año 2026',
   },
   {
-    titulo: 'Cartilla Tributaria',
-    descripcion: 'Guía práctica descargable con tarifas, topes, retenciones e indicadores tributarios esenciales para su empresa.',
+    titulo: 'Cartilla Tributaria 2026',
+    descripcion: 'Guía práctica descargable de actualización tributaria y laboral para el año gravable 2026: UVT, renta, retenciones, sanciones y seguridad social.',
+    norma: 'Res. DIAN 000238 de 2025 · Decretos 0572, 1469 y 1470 de 2025',
     href: '/CARTILLA_RP.pdf',
     archivo: 'CARTILLA_RP.pdf',
     icono: 'ph:book-open-text-duotone',
     acento: '#E66C2C',
-    etiqueta: 'PDF Descargable',
+    etiqueta: 'PDF Descargable · Año 2026',
   },
 ] as const;
 
@@ -70,10 +72,18 @@ export const indicadoresTributarios = {
   anioVigente: 2026,
   anioAnterior: 2025,
   uvt2026: 52374,
+  normaUvt2026: 'Resolución DIAN 000238 del 15 de diciembre de 2025',
   uvt2025: 49799,
+  normaUvt2025: 'Resolución DIAN 000193 del 4 de diciembre de 2024',
   smlmv2026: 1750905,
+  normaSmlmv2026: 'Decreto 1469 del 29 de diciembre de 2025',
   auxilioTransporte2026: 249095,
+  normaAuxilio2026: 'Decreto 1470 del 29 de diciembre de 2025',
   smlmv2025: 1423500,
+  normaSmlmv2025: 'Decreto 1572 del 24 de diciembre de 2024',
+  normaRevisoriaTopes: 'Ley 43 de 1990, Art. 13, Parágrafo 2°',
+  normaRevisoriaSociedades: 'Código de Comercio, Art. 203',
+  normaRetencionBases: 'Decreto 0572 del 28 de mayo de 2025',
   topeActivosRevisoriaSmlmv: 5000,
   topeIngresosRevisoriaSmlmv: 3000,
   topesRentaPN: {
@@ -89,5 +99,6 @@ export const navegacion = [
   { label: '¿Quiénes somos?', href: '#nosotros' },
   { label: 'Servicios', href: '#servicios' },
   { label: 'Clientes', href: '#clientes' },
+  { label: 'Herramientas', href: '/herramientas' },
   { label: 'Contacto', href: '#contacto' },
 ];
