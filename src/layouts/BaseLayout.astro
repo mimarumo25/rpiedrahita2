@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import oficinas from '../assets/oficinas-medellin.png';
-import { firma } from '../data/sitio';
+import oficinasNavidad from '../assets/oficinas-medellin-navidad.jpg';
+import { firma, temporadaNavidad } from '../data/sitio';
 import { servicios } from '../data/servicios';
 import { testimonios } from '../data/clientes';
 import BackgroundFX from '../components/BackgroundFX.astro';
@@ -30,9 +31,19 @@ const keywords = 'revisoría fiscal Medellín, auditoría externa Medellín, aud
 const siteRoot = new URL('/', Astro.site).toString();
 const canonical = new URL(canonicalPath, Astro.site).toString();
 const logoUrl = new URL('/logotipo.png', Astro.site).toString();
-const socialImage = await getImage({ src: oficinas, width: 1200, format: 'jpg', quality: 82 });
+const socialImage = await getImage({
+  src: temporadaNavidad.activa ? oficinasNavidad : oficinas,
+  width: 1200,
+  format: 'jpg',
+  quality: 82,
+});
 const heroPreload = canonicalPath === '/'
-  ? await getImage({ src: oficinas, widths: [480, 768, 1120, 1600, 1931], format: 'webp', quality: 74 })
+  ? await getImage({
+      src: temporadaNavidad.activa ? oficinasNavidad : oficinas,
+      widths: temporadaNavidad.activa ? [480, 768, 1120, 1376] : [480, 768, 1120, 1600, 1931],
+      format: 'webp',
+      quality: 74,
+    })
   : null;
 const imageUrl = new URL(socialImage.src, Astro.site).toString();
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
@@ -186,7 +197,7 @@ const structuredData = {
 };
 ---
 <!doctype html>
-<html lang="es-CO">
+<html lang="es-CO" data-christmas={temporadaNavidad.activa ? 'true' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

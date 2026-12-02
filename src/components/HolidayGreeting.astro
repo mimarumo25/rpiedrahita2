@@ -1,0 +1,36 @@
+---
+import { Icon } from 'astro-icon/components';
+import { temporadaNavidad } from '../data/sitio';
+---
+{temporadaNavidad.activa && (
+  <section aria-label="Saludo institucional de Navidad y Año Nuevo" class="pt-8 sm:pt-10">
+    <div class="container-rp">
+      <div class="holiday-greeting relative isolate overflow-hidden rounded-4xl px-6 py-7 text-white shadow-soft-lg sm:px-10 sm:py-8">
+        {/* Destellos decorativos suaves de fondo */}
+        <div class="pointer-events-none absolute -left-16 -top-16 -z-10 h-56 w-56 rounded-full bg-[#C81E2B]/30 blur-3xl" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute -bottom-20 right-10 -z-10 h-60 w-60 rounded-full bg-[#F59E0B]/25 blur-3xl" aria-hidden="true"></div>
+
+        <div class="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center lg:gap-10">
+          <div class="flex items-start gap-4 sm:items-center sm:gap-5">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#FDE68A]/40 bg-white/10 text-[#FDE68A] shadow-sm backdrop-blur-sm">
+              <Icon name="ph:sparkle-fill" class="h-7 w-7" />
+            </div>
+            <div>
+              <h2 class="font-display text-xl font-extrabold leading-snug text-white sm:text-2xl">
+                {temporadaNavidad.tituloSaludo}
+              </h2>
+              <p class="mt-2 max-w-3xl text-sm font-medium leading-relaxed text-white/95 sm:text-base">
+                {temporadaNavidad.mensajeSaludo}
+              </p>
+            </div>
+          </div>
+
+          <div class="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border border-[#FDE68A]/45 bg-[#001F38]/70 px-4 py-2.5 text-xs font-bold tracking-wide text-[#FDE68A] lg:self-center">
+            <Icon name="ph:star-four-fill" class="h-4 w-4 text-[#F59E0B]" />
+            <span>Feliz Navidad · 2026 — 2027</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

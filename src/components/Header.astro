@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { whatsappLink, firma, navegacion } from '../data/sitio';
+import { whatsappLink, firma, navegacion, temporadaNavidad } from '../data/sitio';
+import ChristmasLights from './ChristmasLights.astro';
 
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/';
@@ -10,8 +11,19 @@ const isCurrent = (href: string) =>
 ---
 <header id="site-header" class="fixed inset-x-0 top-0 z-50">
   <div class="container-rp">
-    <nav class="site-nav mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 shadow-soft backdrop-blur-xl sm:px-6" aria-label="Navegación principal">
-      <a href={isHome ? '#inicio' : '/'} class="shrink-0" aria-label={`${firma.nombre} — Inicio`}>
+    <nav class={`site-nav mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 shadow-soft backdrop-blur-xl sm:px-6 ${temporadaNavidad.activa ? 'ring-1 ring-[#F59E0B]/35' : ''}`} aria-label="Navegación principal">
+      <a href={isHome ? '#inicio' : '/'} class="group relative shrink-0" aria-label={`${firma.nombre} — Inicio`}>
+        {temporadaNavidad.activa && (
+          <img
+            src="/gorro-navidad.png"
+            alt=""
+            width="180"
+            height="145"
+            decoding="async"
+            aria-hidden="true"
+            class="pointer-events-none absolute -left-2.5 -top-3.5 z-10 w-[34px] h-auto select-none drop-shadow-sm transition-transform duration-300 group-hover:-rotate-6 sm:-left-3 sm:-top-[17px] sm:w-[38px]"
+          />
+        )}
         <img src="/logotipo.png" alt={firma.nombre} width="280" height="76" class="h-9 w-auto sm:h-10" decoding="async" />
       </a>
       <ul class="hidden items-center gap-5 lg:flex">
@@ -35,6 +47,7 @@ const isCurrent = (href: string) =>
         <Icon name="ph:list-bold" class="h-6 w-6" />
       </button>
     </nav>
+    {temporadaNavidad.activa && <ChristmasLights />}
     <noscript>
       <nav aria-label="Navegación móvil" class="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 rounded-2xl bg-white p-3 text-sm font-semibold text-black lg:hidden">
         {navegacion.map((item) => <a href={resolveHref(item.href)}>{item.label}</a>)}

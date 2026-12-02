@@ -1,5 +1,13 @@
 import imagenEquipo from '../assets/equipo-rpiedrahita.jpg';
 
+export const temporadaNavidad = {
+  activa: true,
+  etiquetaHero: 'Edición Especial de Navidad · Próspero 2027',
+  tituloSaludo: 'Nuestros mejores deseos en esta Navidad y un próspero 2027',
+  mensajeSaludo:
+    'En RPIEDRAHÍTA AUDITORES & ASOCIADOS S.A.S. agradecemos profundamente la confianza de nuestros clientes, aliados y equipo humano durante este 2026. Que esta época fortalezca sus proyectos y que el 2027 llegue lleno de bienestar, unión y grandes decisiones.',
+} as const;
+
 export const firma = {
   nombre: 'RPiedrahíta',
   nombreCompleto: 'RPIEDRAHÍTA AUDITORES & ASOCIADOS S.A.S.',
