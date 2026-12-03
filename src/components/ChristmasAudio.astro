@@ -1,0 +1,133 @@
+---
+import { Icon } from 'astro-icon/components';
+import { temporadaNavidad } from '../data/sitio';
+---
+{temporadaNavidad.activa && (
+  <>
+    <audio id="christmas-chime-audio" src="/villancico-navidad.mp3" preload="auto"></audio>
+    <button
+      id="christmas-chime-btn"
+      hidden
+      type="button"
+      aria-pressed="false"
+      aria-label="Reproducir o detener villancico corto de Navidad"
+      class="christmas-chime-btn fixed bottom-[4.25rem] left-4 z-40 items-center gap-2 rounded-full border border-[#F59E0B]/55 bg-white/95 px-4 py-2.5 text-xs font-semibold text-[#002D56] shadow-soft backdrop-blur transition-colors hover:border-[#D97706] hover:bg-[#FFFBEB]"
+    >
+      <Icon name="ph:music-notes-fill" class="h-4 w-4 text-[#D97706]" />
+      <span id="christmas-chime-label">Villancico</span>
+    </button>
+
+    <script>
+      const audio = document.getElementById('christmas-chime-audio') as HTMLAudioElement | null;
+      const btn = document.getElementById('christmas-chime-btn') as HTMLButtonElement | null;
+      const label = document.getElementById('christmas-chime-label');
+
+      if (audio && btn && label) {
+        const STORAGE_KEY = 'rp-villancico-navidad-once';
+        audio.loop = false;
+        audio.volume = 0.42;
+        btn.hidden = false;
+
+        let autoHandled = false;
+        let isStarting = false;
+        const unlockEvents = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'] as const;
+
+        const syncUI = (playing: boolean) => {
+          btn.setAttribute('aria-pressed', String(playing));
+          label.textContent = playing ? 'Detener villancico' : 'Villancico';
+        };
+
+        const detachUnlockListeners = () => {
+          for (const evt of unlockEvents) {
+            window.removeEventListener(evt, onFirstGesture, true);
+          }
+        };
+
+        const markPlayed = () => {
+          autoHandled = true;
+          detachUnlockListeners();
+          try {
+            sessionStorage.setItem(STORAGE_KEY, '1');
+          } catch {
+            // Ignorar si sessionStorage está restringido
+          }
+        };
+
+        const playOnce = async () => {
+          if (isStarting) return false;
+          isStarting = true;
+          try {
+            audio.currentTime = 0;
+            await audio.play();
+            markPlayed();
+            syncUI(true);
+            return true;
+          } catch {
+            syncUI(false);
+            return false;
+          } finally {
+            isStarting = false;
+          }
+        };
+
+        function onFirstGesture(event: Event) {
+          if (autoHandled) {
+            detachUnlockListeners();
+            return;
+          }
+          if (event.target instanceof Node && btn?.contains(event.target)) {
+            // El clic directo sobre el botón lo gestiona su propio listener
+            markPlayed();
+            return;
+          }
+          void playOnce();
+        }
+
+        audio.addEventListener('play', () => syncUI(true));
+        audio.addEventListener('pause', () => syncUI(false));
+        audio.addEventListener('ended', () => {
+          audio.currentTime = 0;
+          syncUI(false);
+        });
+
+        btn.addEventListener('click', () => {
+          markPlayed();
+          if (!audio.paused) {
+            audio.pause();
+            audio.currentTime = 0;
+            syncUI(false);
+          } else {
+            void playOnce();
+          }
+        });
+
+        // Si el usuario recarga explícitamente la página, permitir que vuelva a sonar una vez
+        try {
+          const navEntry = performance.getEntriesByType?.('navigation')?.[0] as PerformanceNavigationTiming | undefined;
+          if (navEntry?.type === 'reload') {
+            sessionStorage.removeItem(STORAGE_KEY);
+          }
+        } catch {
+          // Ignorar en navegadores antiguos
+        }
+
+        let alreadyPlayedInSession = false;
+        try {
+          alreadyPlayedInSession = sessionStorage.getItem(STORAGE_KEY) === '1';
+        } catch {
+          alreadyPlayedInSession = false;
+        }
+
+        if (!alreadyPlayedInSession) {
+          void playOnce().then((started) => {
+            if (!started && !autoHandled) {
+              for (const evt of unlockEvents) {
+                window.addEventListener(evt, onFirstGesture, { capture: true, passive: true });
+              }
+            }
+          });
+        }
+      }
+    </script>
+  </>
+)}

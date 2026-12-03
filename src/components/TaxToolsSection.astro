@@ -1,5 +1,6 @@
 ---
 import { whatsappLink, recursosTributarios, indicadoresTributarios } from '../data/sitio';
+import ExchangeRates from './ExchangeRates.astro';
 import { Icon } from 'astro-icon/components';
 
 const topeActivosCop = indicadoresTributarios.smlmv2025 * indicadoresTributarios.topeActivosRevisoriaSmlmv;
@@ -8,7 +9,7 @@ const formatMiles = (val: number) =>
   new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 }).format(val);
 const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
 ---
-<section class="pb-16 pt-28 sm:pb-20 sm:pt-36">
+<section class="tools-page pb-20 pt-24 sm:pb-20 sm:pt-36">
   <div class="container-rp">
     <div class="mb-6">
       <a
@@ -20,7 +21,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
       </a>
     </div>
 
-    <div class="rounded-4xl border border-navy/15 bg-white/95 p-6 shadow-soft backdrop-blur-xl sm:p-9">
+    <div class="rounded-4xl border border-navy/15 bg-white/95 p-4 shadow-soft backdrop-blur-xl sm:p-9">
       <div class="flex flex-col justify-between gap-4 border-b border-navy/15 pb-6 lg:flex-row lg:items-end">
         <div>
           <span class="eyebrow">
@@ -35,6 +36,8 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
           Descargue nuestras publicaciones anuales de referencia {indicadoresTributarios.anioVigente} o utilice los simuladores interactivos con parámetros normativos vigentes y editables para apoyar el cumplimiento de su empresa.
         </p>
       </div>
+
+
 
       {/* --- Nota destacada: Valores de referencia y marco normativo 2026 --- */}
       <div
@@ -109,19 +112,19 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
       </div>
 
       {/* --- Tarjetas PDF Descargables --- */}
-      <div id="publicaciones" class="mt-7 grid gap-5 md:grid-cols-2">
+      <div id="publicaciones" class="mt-7 grid gap-5 lg:grid-cols-2">
         {recursosTributarios.map((recurso) => (
           <a
             href={recurso.href}
             download={recurso.archivo}
             style={`--acento: ${recurso.acento}`}
-            class="service-card group relative flex flex-col justify-between gap-5 overflow-hidden rounded-3xl border border-navy/15 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg sm:flex-row sm:items-center sm:p-7"
+            class="service-card group relative flex flex-col justify-between gap-5 overflow-hidden rounded-3xl border border-navy/15 bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg sm:p-7"
           >
-            <div class="flex items-start gap-4">
+            <div class="flex min-w-0 items-start gap-3 sm:gap-4">
               <div class="service-icon flex h-13 w-13 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm">
                 <Icon name={recurso.icono} class="h-6 w-6" />
               </div>
-              <div>
+              <div class="min-w-0">
                 <span class="inline-block rounded-full bg-navy/5 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-black">
                   {recurso.etiqueta}
                 </span>
@@ -137,7 +140,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
               </div>
             </div>
 
-            <span class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border-2 border-navy/15 bg-blanco-co px-4 py-2.5 text-xs font-bold text-black transition group-hover:border-institu group-hover:bg-institu group-hover:text-white sm:self-center">
+            <span class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border-2 border-navy/15 bg-blanco-co px-4 py-2.5 text-xs font-bold text-black transition group-hover:border-institu group-hover:bg-institu group-hover:text-white">
               Descargar PDF
               <Icon name="ph:download-simple-bold" class="h-4 w-4" />
             </span>
@@ -173,7 +176,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
         {/* Herramienta 1: Validador de Obligatoriedad de Revisoría Fiscal */}
         <article
           id="validador-revisoria"
-          class="service-card relative flex flex-col justify-between overflow-hidden rounded-3xl border border-navy/15 bg-white p-6 sm:p-7"
+          class="service-card relative flex flex-col justify-between overflow-hidden rounded-3xl border border-navy/15 bg-white p-4 sm:p-7"
           style="--acento: #6CB83F"
         >
           <div>
@@ -296,7 +299,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
         {/* Herramienta 2: Convertidor UVT ↔ Pesos Colombianos (COP) */}
         <article
           id="convertidor-uvt"
-          class="service-card relative flex flex-col justify-between overflow-hidden rounded-3xl border border-navy/15 bg-white p-6 sm:p-7"
+          class="service-card relative flex flex-col justify-between overflow-hidden rounded-3xl border border-navy/15 bg-white p-4 sm:p-7"
           style="--acento: #00B0F0"
         >
           <div>
@@ -331,7 +334,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
                       inputmode="numeric"
                       autocomplete="off"
                       value={formatMiles(indicadoresTributarios.uvt2026)}
-                      class="w-full rounded-xl border border-navy/25 bg-blanco-co py-2.5 pl-7 pr-13 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
+                      class="w-full rounded-xl border border-navy/25 bg-blanco-co py-2.5 pl-7 pr-12 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
                     />
                     <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">COP</span>
                   </div>
@@ -348,7 +351,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
                       inputmode="decimal"
                       autocomplete="off"
                       value="10"
-                      class="w-full rounded-xl border border-navy/25 bg-white py-2.5 pl-3.5 pr-13 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
+                      class="w-full rounded-xl border border-navy/25 bg-white py-2.5 pl-3.5 pr-12 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
                     />
                     <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">UVT</span>
                   </div>
@@ -366,7 +369,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
                       inputmode="numeric"
                       autocomplete="off"
                       value={formatMiles(indicadoresTributarios.uvt2026 * 10)}
-                      class="w-full rounded-xl border border-navy/25 bg-white py-2.5 pl-7 pr-13 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
+                      class="w-full rounded-xl border border-navy/25 bg-white py-2.5 pl-7 pr-12 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
                     />
                     <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">COP</span>
                   </div>
@@ -472,8 +475,18 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
       </div>
     </div>
   </div>
+  <div class="container-rp"><ExchangeRates /></div>
 </section>
 
+<style>
+  @media (max-width: 639px) {
+    .tools-page > .container-rp { padding-inline: .75rem; }
+    .tools-page :is(input, select) { min-width: 0; min-height: 44px; font-size: 1rem; }
+    .tools-page .eyebrow { white-space: normal; }
+    .tools-page :is(.btn-coral, .btn-ghost) { width: 100%; text-align: center; }
+    .tools-page aside > div { display: grid; }
+  }
+</style>
 <script>
   const milesFormatter = new Intl.NumberFormat('es-CO', {
     maximumFractionDigits: 0,

@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import oficinas from '../assets/oficinas-medellin.png';
-import oficinasNavidad from '../assets/oficinas-medellin-navidad.jpg';
 import { firma, temporadaNavidad } from '../data/sitio';
 import { servicios } from '../data/servicios';
 import { testimonios } from '../data/clientes';
@@ -11,6 +10,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import MotionControl from '../components/MotionControl.astro';
+import ChristmasAudio from '../components/ChristmasAudio.astro';
 
 interface Props {
   title?: string;
@@ -32,15 +32,15 @@ const siteRoot = new URL('/', Astro.site).toString();
 const canonical = new URL(canonicalPath, Astro.site).toString();
 const logoUrl = new URL('/logotipo.png', Astro.site).toString();
 const socialImage = await getImage({
-  src: temporadaNavidad.activa ? oficinasNavidad : oficinas,
+  src: oficinas,
   width: 1200,
   format: 'jpg',
   quality: 82,
 });
 const heroPreload = canonicalPath === '/'
   ? await getImage({
-      src: temporadaNavidad.activa ? oficinasNavidad : oficinas,
-      widths: temporadaNavidad.activa ? [480, 768, 1120, 1376] : [480, 768, 1120, 1600, 1931],
+      src: oficinas,
+      widths: [480, 768, 1120, 1600, 1931],
       format: 'webp',
       quality: 74,
     })
@@ -285,6 +285,7 @@ const structuredData = {
       <main id="contenido" class="flex-1" tabindex="-1"><slot /></main>
       <Footer />
     </div>
+    <ChristmasAudio />
     <MotionControl />
     <WhatsAppFloat />
     <script>

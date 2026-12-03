@@ -67,16 +67,18 @@ const { density = 0.00009, className = '', christmas = false } = Astro.props;
 
       const densityAttr = parseFloat(canvas.dataset.density || '0.00009');
       const mobile = width < 768;
-      const count = Math.min(mobile ? 28 : 90, Math.max(mobile ? 14 : 28, Math.floor(width * height * densityAttr)));
+      const maxCount = mobile ? 28 : (isChristmas ? 145 : 90);
+      const minCount = mobile ? (isChristmas ? 24 : 14) : (isChristmas ? 55 : 28);
+      const count = Math.min(maxCount, Math.max(minCount, Math.floor(width * height * densityAttr)));
       canvas.dataset.nodeCount = String(count);
       nodes = Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: isChristmas ? (Math.random() - 0.5) * 0.35 : (Math.random() - 0.5) * 0.35,
-        vy: isChristmas ? Math.random() * 0.65 + 0.35 : (Math.random() - 0.5) * 0.35,
-        r: isChristmas ? Math.random() * 3.4 + 2.0 : Math.random() * 2.2 + 1.1,
+        vx: (Math.random() - 0.5) * (isChristmas ? 0.42 : 0.35),
+        vy: isChristmas ? Math.random() * 0.95 + 0.55 : (Math.random() - 0.5) * 0.35,
+        r: isChristmas ? Math.random() * 3.6 + 2.2 : Math.random() * 2.2 + 1.1,
         phase: Math.random() * Math.PI * 2,
-        kind: idx % 5,
+        kind: idx % 4,
       }));
       start();
     }
@@ -118,19 +120,18 @@ const { density = 0.00009, className = '', christmas = false } = Astro.props;
           }
 
           if (n.kind === 0 || n.kind === 2) {
-            // Copo geométrico de 6 puntas en azul hielo / dorado suave (visible sobre blanco)
-            const crystalColor = n.kind === 0 ? 'rgba(0, 112, 192, 0.34)' : 'rgba(217, 119, 6, 0.38)';
-            drawSnowflake(n.x, n.y, n.r * 1.45, crystalColor);
+            // Copo de nieve geométrico de 6 puntas cayendo
+            const crystalColor = n.kind === 0 ? 'rgba(0, 112, 192, 0.38)' : 'rgba(56, 152, 218, 0.42)';
+            drawSnowflake(n.x, n.y, n.r * 1.5, crystalColor);
             ctx!.beginPath();
-            ctx!.arc(n.x, n.y, 1.3, 0, Math.PI * 2);
+            ctx!.arc(n.x, n.y, 1.35, 0, Math.PI * 2);
             ctx!.fillStyle = crystalColor;
             ctx!.fill();
           } else {
-            // Esfera luminosa navideña suave (champaña, carmesí, pino)
-            const color = holidaySparkles[i % holidaySparkles.length];
+            // Copo suave de nieve cayendo
             ctx!.beginPath();
-            ctx!.arc(n.x, n.y, n.r * 0.72, 0, Math.PI * 2);
-            ctx!.fillStyle = color + '66';
+            ctx!.arc(n.x, n.y, n.r * 0.78, 0, Math.PI * 2);
+            ctx!.fillStyle = n.kind === 1 ? 'rgba(0, 140, 220, 0.28)' : 'rgba(255, 255, 255, 0.85)';
             ctx!.fill();
           }
         }

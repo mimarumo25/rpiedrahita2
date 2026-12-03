@@ -3,7 +3,12 @@ import { Icon } from 'astro-icon/components';
 import { temporadaNavidad } from '../data/sitio';
 ---
 {temporadaNavidad.activa && (
-  <section aria-label="Saludo institucional de Navidad y Año Nuevo" class="pt-8 sm:pt-10">
+  <section aria-label="Saludo institucional de Navidad y Año Nuevo" class="holiday-transition">
+    <div class="holiday-divider" aria-hidden="true">
+      <Icon name="ph:star-four-fill" />
+      <Icon name="ph:star-four-fill" />
+      <Icon name="ph:star-four-fill" />
+    </div>
     <div class="container-rp">
       <div class="holiday-greeting relative isolate overflow-hidden rounded-4xl px-6 py-7 text-white shadow-soft-lg sm:px-10 sm:py-8">
         {/* Destellos decorativos suaves de fondo */}
@@ -13,7 +18,7 @@ import { temporadaNavidad } from '../data/sitio';
         <div class="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center lg:gap-10">
           <div class="flex items-start gap-4 sm:items-center sm:gap-5">
             <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#FDE68A]/40 bg-white/10 text-[#FDE68A] shadow-sm backdrop-blur-sm">
-              <Icon name="ph:sparkle-fill" class="h-7 w-7" />
+              <Icon name="ph:tree-evergreen-fill" class="h-7 w-7" />
             </div>
             <div>
               <h2 class="font-display text-xl font-extrabold leading-snug text-white sm:text-2xl">
@@ -34,3 +39,47 @@ import { temporadaNavidad } from '../data/sitio';
     </div>
   </section>
 )}
+
+<style>
+  .holiday-greeting::before {
+    content: '';
+    position: absolute;
+    inset: .5rem;
+    border: 1px solid #eed18a59;
+    border-radius: 1.5rem;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .holiday-greeting::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto auto;
+    width: clamp(60px, 13vw, 148px);
+    aspect-ratio: 551 / 560;
+    background: url('/guirnalda-navidad.png') center / contain no-repeat;
+    transform: scaleX(-1);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .holiday-transition {
+    background: radial-gradient(ellipse at 50% 0%, #f6dfae66, transparent 70%);
+  }
+  .holiday-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    height: clamp(2.5rem, 5vw, 3.5rem);
+    color: #ab843f;
+  }
+  .holiday-divider::before,
+  .holiday-divider::after {
+    content: '';
+    width: min(24vw, 14rem);
+    height: 1px;
+    background: linear-gradient(to right, transparent, #b9945180);
+  }
+  .holiday-divider::after { transform: scaleX(-1); }
+  .holiday-divider :global(svg) { width: .45rem; height: .45rem; }
+  .holiday-divider :global(svg:nth-child(2)) { width: .8rem; height: .8rem; }
+</style>

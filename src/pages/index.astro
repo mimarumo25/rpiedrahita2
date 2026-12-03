@@ -8,14 +8,43 @@ import ClientsCarousel from '../components/ClientsCarousel.astro';
 import TestimonialsSection from '../components/TestimonialsSection.astro';
 import ContactMap from '../components/ContactMap.astro';
 import CTASection from '../components/CTASection.astro';
+import { temporadaNavidad } from '../data/sitio';
 ---
 <BaseLayout>
   <Hero />
   <HolidayGreeting />
-  <AboutSection />
-  <ServicesGrid />
-  <ClientsCarousel />
-  <TestimonialsSection />
-  <CTASection />
-  <ContactMap />
+  <div class:list={[{ 'holiday-background': temporadaNavidad.activa }]}>
+    <AboutSection />
+    <ServicesGrid />
+    <ClientsCarousel />
+    <TestimonialsSection />
+    <CTASection />
+    <ContactMap />
+  </div>
 </BaseLayout>
+
+<style>
+  .holiday-background {
+    background: linear-gradient(100deg, #eaf1e780, #fffaf080 52%, #f6ecd880);
+  }
+  .holiday-background > :global(section[id]) {
+    position: relative;
+    isolation: isolate;
+  }
+  .holiday-background > :global(section[id])::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    inset: 0 auto auto 0;
+    width: clamp(54px, 10vw, 150px);
+    aspect-ratio: 551 / 560;
+    background: url('/guirnalda-navidad.png') top left / contain no-repeat;
+    opacity: .68;
+  }
+  .holiday-background > :global(section:nth-child(even))::before {
+    left: auto;
+    right: 0;
+    transform: scaleX(-1);
+  }
+</style>

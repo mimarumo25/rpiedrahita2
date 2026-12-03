@@ -11,8 +11,9 @@ const isCurrent = (href: string) =>
 ---
 <header id="site-header" class="fixed inset-x-0 top-0 z-50">
   <div class="container-rp">
-    <nav class={`site-nav mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 shadow-soft backdrop-blur-xl sm:px-6 ${temporadaNavidad.activa ? 'ring-1 ring-[#F59E0B]/35' : ''}`} aria-label="Navegación principal">
-      <a href={isHome ? '#inicio' : '/'} class="group relative shrink-0" aria-label={`${firma.nombre} — Inicio`}>
+    <nav class={`site-nav relative mt-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 shadow-soft backdrop-blur-xl sm:px-6 ${temporadaNavidad.activa ? 'ring-1 ring-[#F59E0B]/35' : ''}`} aria-label="Navegación principal">
+      {temporadaNavidad.activa && <ChristmasLights />}
+      <a href={isHome ? '#inicio' : '/'} class="group relative z-20 shrink-0" aria-label={`${firma.nombre} — Inicio`}>
         {temporadaNavidad.activa && (
           <img
             src="/gorro-navidad.png"
@@ -47,7 +48,6 @@ const isCurrent = (href: string) =>
         <Icon name="ph:list-bold" class="h-6 w-6" />
       </button>
     </nav>
-    {temporadaNavidad.activa && <ChristmasLights />}
     <noscript>
       <nav aria-label="Navegación móvil" class="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-2 rounded-2xl bg-white p-3 text-sm font-semibold text-black lg:hidden">
         {navegacion.map((item) => <a href={resolveHref(item.href)}>{item.label}</a>)}
