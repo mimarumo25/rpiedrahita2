@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import oficinas from '../assets/oficinas-medellin.png';
-import { firma, temporadaNavidad } from '../data/sitio';
+import { firma, temporadaNavidad, WHATSAPP_TELEFONO_SCHEMA } from '../data/sitio';
 import { servicios } from '../data/servicios';
 import { testimonios } from '../data/clientes';
 import BackgroundFX from '../components/BackgroundFX.astro';
@@ -76,7 +76,7 @@ const structuredData = {
         },
         {
           '@type': 'ContactPoint',
-          telephone: '+57-314-8926596',
+          telephone: WHATSAPP_TELEFONO_SCHEMA,
           contactType: 'sales',
           areaServed: 'CO',
           availableLanguage: ['Spanish'],

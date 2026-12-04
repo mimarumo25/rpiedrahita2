@@ -1,8 +1,15 @@
 import imagenEquipo from '../assets/equipo-rpiedrahita.jpg';
 
+/** Constante global única para el WhatsApp corporativo (cambiar aquí actualiza todo el sitio). */
+export const WHATSAPP_INDICATIVO = '57';
+export const WHATSAPP_NUMERO = '3217295599';
+export const WHATSAPP_TELEFONO_SCHEMA = `+${WHATSAPP_INDICATIVO}-${WHATSAPP_NUMERO.slice(0, 3)}-${WHATSAPP_NUMERO.slice(3)}`;
+export const WHATSAPP_FORMATEADO = `+${WHATSAPP_INDICATIVO} ${WHATSAPP_NUMERO.slice(0, 3)} ${WHATSAPP_NUMERO.slice(3, 6)} ${WHATSAPP_NUMERO.slice(6, 8)} ${WHATSAPP_NUMERO.slice(8)}`;
+export const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_INDICATIVO}${WHATSAPP_NUMERO}`;
+
 export const temporadaNavidad = {
   activa: true,
-  etiquetaHero: 'Edición Especial de Navidad · Próspero 2027',
+  etiquetaHero: 'Feliz Navidad - Próspero Año 2027',
   tituloSaludo: 'Nuestros mejores deseos en esta Navidad y un próspero 2027',
   mensajeSaludo:
     'En RPIEDRAHÍTA AUDITORES & ASOCIADOS S.A.S. agradecemos profundamente la confianza de nuestros clientes, aliados y equipo humano durante este 2026. Que esta época fortalezca sus proyectos y que el 2027 llegue lleno de bienestar, unión y grandes decisiones.',
@@ -29,8 +36,8 @@ export const firma = {
     ciudad: 'Medellín, Colombia',
     telefonoFijo: '(+57) 604 448 93 90',
     telefonoFijoHref: 'tel:+576044489390',
-    whatsapp: '+57 314 892 65 96',
-    whatsappHref: 'https://wa.me/573148926596',
+    whatsapp: WHATSAPP_FORMATEADO,
+    whatsappHref: WHATSAPP_HREF,
     whatsappMensaje: 'Hola, quisiera conocer más sobre los servicios de la firma RPiedrahíta para mi empresa.',
     email: 'contaduria@rpiedrahita.co',
     emailHref: 'mailto:contaduria@rpiedrahita.co',

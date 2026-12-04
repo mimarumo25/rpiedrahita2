@@ -52,6 +52,17 @@ test('la salida pública de la landing contiene contenido real, sin metodología
   assert.equal(existsSync(new URL('../dist/llms.txt', import.meta.url)), true);
   assert.equal(existsSync(new URL('../dist/site.webmanifest', import.meta.url)), true);
   const htmlSinPolitica = html.replace(/<dialog id="politica-tratamiento-datos"[\s\S]*?<\/dialog>/, '');
+  const sitioSource = read('../src/data/sitio.ts');
+  const waMatch = sitioSource.match(/export const WHATSAPP_NUMERO = '(\d+)';/);
+  assert.ok(waMatch, 'Debe existir la constante global WHATSAPP_NUMERO en sitio.ts');
+  const waNum = waMatch[1];
+  const waFormateado = `+57 ${waNum.slice(0, 3)} ${waNum.slice(3, 6)} ${waNum.slice(6, 8)} ${waNum.slice(8)}`;
+  const waSchema = `+57-${waNum.slice(0, 3)}-${waNum.slice(3)}`;
+  assert.ok(html.includes(`https://wa.me/57${waNum}`), 'Enlace global de WhatsApp en landing');
+  assert.ok(html.includes(waFormateado), 'Número global de WhatsApp en landing');
+  assert.ok(html.includes(waSchema), 'Teléfono WhatsApp en Schema.org');
+  assert.doesNotMatch(html, /3148926596|314 892 65 96|314-8926596/);
+  assert.ok(read('../dist/llms.txt').includes(waFormateado), 'Número global de WhatsApp en llms.txt');
   assert.doesNotMatch(htmlSinPolitica, /500\+|0 sanciones|gratis|gratuita|Construcol|AndesLogística/i);
   assert.match(html, /fetchpriority="high"/);
   assert.match(html, /srcset="[^"]+\.webp/);
