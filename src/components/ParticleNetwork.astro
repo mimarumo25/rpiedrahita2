@@ -1,13 +1,7 @@
 ---
 /**
- * Red de nodos conectados — animación de fondo del Hero (Constelación de Confianza).
- *
- * Nodos que se conectan entre sí y reaccionan al paso del cursor. Canvas vanilla, ligero,
- * respeta prefers-reduced-motion.
- *
- * Props:
- *  - density: cantidad aproximada de nodos según el ancho.
- *  - className: clases extra para el contenedor.
+ * Constelación de nodos conectados en Canvas.
+ * Respeta prefers-reduced-motion y el botón de pausa (MotionControl).
  */
 interface Props {
   density?: number;
@@ -25,7 +19,13 @@ const { density = 0.00009, className = '' } = Astro.props;
 </div>
 
 <script>
-  type Node = { x: number; y: number; vx: number; vy: number; r: number };
+  type Node = {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    r: number;
+  };
 
   function initNetwork() {
     const canvas = document.getElementById('rp-network') as HTMLCanvasElement | null;
@@ -44,8 +44,7 @@ const { density = 0.00009, className = '' } = Astro.props;
     const mouse = { x: -1000, y: -1000 };
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-    // Paleta de nodos (acentos institucionales)
-    const palette = ['#0070C0', '#00B0F0', '#6CB83F', '#E66C2C', '#7030A0'];
+    const standardPalette = ['#0070C0', '#00B0F0', '#6CB83F', '#E66C2C', '#7030A0'];
 
     function resize() {
       const rect = parent!.getBoundingClientRect();
@@ -86,7 +85,6 @@ const { density = 0.00009, className = '' } = Astro.props;
           if (n.x < 0 || n.x > width) n.vx *= -1;
           if (n.y < 0 || n.y > height) n.vy *= -1;
 
-          // Atracción suave hacia el cursor
           const dxm = mouse.x - n.x;
           const dym = mouse.y - n.y;
           const dm = Math.hypot(dxm, dym);
@@ -97,15 +95,13 @@ const { density = 0.00009, className = '' } = Astro.props;
           }
         }
 
-        // Nodo
-        const color = palette[i % palette.length];
+        const color = standardPalette[i % standardPalette.length];
         ctx!.beginPath();
         ctx!.arc(n.x, n.y, n.r, 0, Math.PI * 2);
         ctx!.fillStyle = color + 'AA';
         ctx!.fill();
       }
 
-      // Conexiones entre nodos cercanos
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const a = nodes[i];
