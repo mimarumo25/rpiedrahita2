@@ -22,39 +22,50 @@ const last = backup[backup.length - 1];
       </figure>
     ))}
   </div>
-    <table class="mt-5 w-full text-left text-sm tabular-nums [&_td]:border-t [&_td]:border-navy/10 [&_td]:py-2 [&_th]:pb-2">
-      <caption class="pb-3 text-left font-bold">Cotización de cada día en pesos colombianos</caption>
-      <thead><tr><th scope="col">Fecha</th><th scope="col">1 dólar</th><th scope="col">1 euro</th></tr></thead><tbody id="fx-days">
+  <table class="mt-5 w-full text-left text-sm tabular-nums [&_td]:border-t [&_td]:border-navy/10 [&_td]:py-2 [&_th]:pb-2">
+    <caption class="pb-3 text-left font-bold">Cotización de cada día en pesos colombianos</caption>
+    <thead><tr><th scope="col">Fecha</th><th scope="col">1 dólar</th><th scope="col">1 euro</th></tr></thead>
+    <tbody id="fx-days">
       {backup.map(day => <tr><td>{label(day.date)}</td><td>{amount(day.USD)}</td><td>{amount(day.EUR)}</td></tr>)}
-    </tbody></table>
-  <p class="mt-3 border-t border-navy/15 pt-3 text-sm" role="status"><span id="fx-status">Histórico guardado al {last.date}</span> · <a id="fx-source" class="underline" href="https://www.exchange-rates.org/">Exchange-Rates.org</a></p>
+    </tbody>
+  </table>
+  <p class="mt-3 border-t border-navy/15 pt-3 text-sm" role="status">
+    <span id="fx-status">Histórico guardado al {last.date}</span> ·{' '}
+    <a id="fx-source" class="underline" href="https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3" target="_blank" rel="noopener">Superfinanciera / Datos Abiertos</a>
+  </p>
 </section>
 <script>
   import { amount, backup, currencies, label, points, type RateDay } from '../data/exchangeRates';
+
   const status = document.getElementById('fx-status')!;
+  const source = document.querySelector<HTMLAnchorElement>('#fx-source')!;
   let displayed = backup[backup.length - 1].date;
-  const key = 'rp-currency-history-v1';
-  async function readDay(version: string): Promise<RateDay> {
-    const path = '/v1/currencies/eur.json';
-    for (const host of ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@' + version, 'https://' + version + '.currency-api.pages.dev']) {
-      try {
-        const response = await fetch(host + path, { signal: AbortSignal.timeout(6000) });
-        if (!response.ok) continue;
-        const {date, eur} = await response.json();
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || (version !== 'latest' && version !== date)) continue;
-        if ([eur.cop, eur.usd].every(v => Number.isFinite(v) && v > 0)) return {date, EUR: eur.cop, USD: eur.cop / eur.usd};
-      } catch { /* Try the provider's mirror. */ }
-    }
-    throw new Error('Cotización no disponible');
+  const cacheKey = 'rp-currency-history-v2';
+
+  function shiftDate(iso: string, deltaDays: number): string {
+    return new Date(Date.parse(iso) + deltaDays * 86400000).toISOString().slice(0, 10);
   }
-  function render(days: RateDay[], saved: boolean) {
-    if (!Array.isArray(days) || days.length !== 5 || !days.every((d,i) => /^\d{4}-\d{2}-\d{2}$/.test(d.date) && (!i || days[i-1].date < d.date) && currencies.every(c => Number.isFinite(d[c]) && d[c] > 0))) return;
+
+  function render(days: RateDay[], saved: boolean, sourceLabel?: string, sourceHref?: string) {
+    if (
+      !Array.isArray(days) ||
+      days.length !== 5 ||
+      !days.every(
+        (d, i) =>
+          /^\d{4}-\d{2}-\d{2}$/.test(d.date) &&
+          (!i || days[i - 1].date < d.date) &&
+          currencies.every((c) => Number.isFinite(d[c]) && d[c] > 0)
+      )
+    ) {
+      return;
+    }
     const last = days[4];
     if (last.date < displayed) return;
+
     for (const c of currencies) {
       const chart = document.getElementById('chart-' + c)!;
-      const series = points(days,c);
-      chart.querySelector('polyline')!.setAttribute('points', series.map(p => p.x + ',' + p.y).join(' '));
+      const series = points(days, c);
+      chart.querySelector('polyline')!.setAttribute('points', series.map((p) => p.x + ',' + p.y).join(' '));
       chart.querySelectorAll('[data-point]').forEach((group, i) => {
         const p = series[i];
         group.querySelector('circle')!.setAttribute('cy', String(p.y));
@@ -65,28 +76,152 @@ const last = backup[backup.length - 1];
       });
       document.getElementById('price-' + c)!.textContent = amount(last[c]);
     }
-    document.getElementById('fx-days')!.replaceChildren(...days.map(d => {
-      const tr = document.createElement('tr');
-      for (const value of [label(d.date), amount(d.USD), amount(d.EUR)]) tr.insertCell().textContent = value;
-      return tr;
-    }));
+
+    document.getElementById('fx-days')!.replaceChildren(
+      ...days.map((d) => {
+        const tr = document.createElement('tr');
+        for (const value of [label(d.date), amount(d.USD), amount(d.EUR)]) tr.insertCell().textContent = value;
+        return tr;
+      })
+    );
+
     displayed = last.date;
-    status.textContent = (saved ? 'Histórico guardado al ' : 'Última cotización diaria del ') + displayed;
-    const source = document.querySelector<HTMLAnchorElement>('#fx-source')!;
-    source.href = 'https://github.com/fawazahmed0/exchange-api';
-    source.textContent = 'Currency API';
+    status.textContent = (saved ? 'Última cotización en caché al ' : 'Actualizado al ') + displayed;
+    if (sourceLabel && sourceHref) {
+      source.href = sourceHref;
+      source.textContent = sourceLabel;
+    }
   }
+
+  /** Fuente principal: TRM oficial de Superfinanciera (Datos Abiertos) + cruce EUR/USD del BCE (Frankfurter). */
+  async function fetchFromOfficialTrm(): Promise<RateDay[]> {
+    const trmRes = await fetch(
+      'https://www.datos.gov.co/resource/32sa-8pi3.json?$limit=15&$order=vigenciadesde%20DESC',
+      { signal: AbortSignal.timeout(7000) }
+    );
+    if (!trmRes.ok) throw new Error('TRM no disponible');
+    const rows = (await trmRes.json()) as Array<{ valor?: string; vigenciadesde?: string }>;
+    const byDate = new Map<string, number>();
+    for (const row of rows) {
+      const date = String(row.vigenciadesde || '').slice(0, 10);
+      const val = Number(row.valor);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(val) && val > 0 && !byDate.has(date)) {
+        byDate.set(date, val);
+      }
+    }
+    const recentDates = [...byDate.keys()].sort().slice(-5);
+    if (recentDates.length < 5) throw new Error('Histórico TRM insuficiente');
+
+    const startWindow = shiftDate(recentDates[0], -5);
+    const endWindow = recentDates[4];
+    let eurRates: Record<string, { USD?: number }> = {};
+    let fallbackEurUsd = 0;
+
+    try {
+      const fxRes = await fetch(
+        `https://api.frankfurter.app/${startWindow}..${endWindow}?from=EUR&to=USD`,
+        { signal: AbortSignal.timeout(7000) }
+      );
+      if (fxRes.ok) {
+        const fxData = (await fxRes.json()) as { rates?: Record<string, { USD?: number }> };
+        eurRates = fxData.rates || {};
+      }
+    } catch {
+      /* Se intentará con proveedor secundario de cruce EUR/USD */
+    }
+
+    const availableFxDates = Object.keys(eurRates).sort();
+    if (!availableFxDates.length) {
+      const altRes = await fetch('https://open.er-api.com/v6/latest/EUR', { signal: AbortSignal.timeout(7000) });
+      if (altRes.ok) {
+        const altData = (await altRes.json()) as { rates?: { USD?: number } };
+        fallbackEurUsd = Number(altData.rates?.USD || 0);
+      }
+    }
+
+    return recentDates.map((date) => {
+      const usd = byDate.get(date)!;
+      let eurUsd = fallbackEurUsd;
+      for (let i = availableFxDates.length - 1; i >= 0; i--) {
+        if (availableFxDates[i] <= date && Number(eurRates[availableFxDates[i]]?.USD) > 0) {
+          eurUsd = Number(eurRates[availableFxDates[i]].USD);
+          break;
+        }
+      }
+      if (!Number.isFinite(eurUsd) || eurUsd <= 0) throw new Error('Cruce EUR/USD no disponible');
+      return { date, USD: usd, EUR: Number((usd * eurUsd).toFixed(2)) };
+    });
+  }
+
+  /** Respaldo secundario por fecha si Datos Abiertos no responde. */
+  async function readCurrencyApiDay(version: string): Promise<RateDay | null> {
+    const path = '/v1/currencies/eur.json';
+    for (const host of [
+      'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@' + version,
+      'https://' + version + '.currency-api.pages.dev',
+    ]) {
+      try {
+        const response = await fetch(host + path, { signal: AbortSignal.timeout(6000) });
+        if (!response.ok) continue;
+        const { date, eur } = await response.json();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || (version !== 'latest' && version !== date)) continue;
+        if ([eur.cop, eur.usd].every((v) => Number.isFinite(v) && v > 0)) {
+          return { date, EUR: eur.cop, USD: eur.cop / eur.usd };
+        }
+      } catch {
+        /* Probar espejo del proveedor */
+      }
+    }
+    return null;
+  }
+
+  async function fetchFromCurrencyApi(): Promise<RateDay[]> {
+    const latest = await readCurrencyApiDay('latest');
+    if (!latest) throw new Error('Currency API no disponible');
+    const offsets = [7, 6, 5, 4, 3, 2, 1];
+    const settled = await Promise.allSettled(offsets.map((offset) => readCurrencyApiDay(shiftDate(latest.date, -offset))));
+    const map = new Map<string, RateDay>([[latest.date, latest]]);
+    for (const item of settled) {
+      if (item.status === 'fulfilled' && item.value) map.set(item.value.date, item.value);
+    }
+    const days = [...map.values()].sort((a, b) => a.date.localeCompare(b.date)).slice(-5);
+    if (days.length < 5) throw new Error('Histórico insuficiente');
+    return days;
+  }
+
   async function refresh() {
     try {
-      const last = await readDay('latest');
-      if (last.date < displayed) return;
-      const previous = await Promise.all([4,3,2,1].map(offset => readDay(new Date(Date.parse(last.date) - offset * 86400000).toISOString().slice(0,10))));
-      const days = [...previous,last];
-      render(days,false);
-      localStorage.setItem(key, JSON.stringify(days));
-    } catch { /* The dated history stays visible when the service is unavailable. */ }
+      const days = await fetchFromOfficialTrm();
+      render(
+        days,
+        false,
+        'TRM Oficial Superfinanciera · BCE',
+        'https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3'
+      );
+      localStorage.setItem(cacheKey, JSON.stringify(days));
+      return;
+    } catch {
+      /* Intentar con respaldo secundario */
+    }
+
+    try {
+      const days = await fetchFromCurrencyApi();
+      render(days, false, 'Currency API', 'https://github.com/fawazahmed0/exchange-api');
+      localStorage.setItem(cacheKey, JSON.stringify(days));
+    } catch {
+      /* Si ambos proveedores fallan, se conserva el último histórico disponible */
+    }
   }
-  try { render(JSON.parse(localStorage.getItem(key) || 'null'), true); } catch { /* Storage is optional. */ }
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null') as RateDay[] | null;
+    if (cached) render(cached, true);
+  } catch {
+    /* El almacenamiento local es opcional */
+  }
   refresh();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
   setInterval(refresh, 5 * 60000);
 </script>
