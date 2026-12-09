@@ -47,7 +47,7 @@ const logosPorCliente: Record<string, ImageMetadata> = {
 };
 
 const dots = ['dot-0', 'dot-1', 'dot-2', 'dot-3'];
-const serviceAccents = ['#0070C0', '#E66C2C', '#7030A0', '#D97706', '#6CB83F'];
+const serviceAccents = ['#0070C0', '#D9531E', '#7030A0', '#C26A00', '#2F8520'];
 const clientesBanner = clientesDestacados.map((nombre, i) => ({
   nombre,
   logo: logosPorCliente[nombre],
@@ -140,31 +140,32 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
         </div>
       </div>
 
-      {/* Pestañas de servicio con barra de progreso en la activa */}
+      {/* Pestañas de servicio con color propio por servicio y barra de progreso en la activa */}
       <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Servicios de la firma">
-        {clientesPorServicio.map((grupo, idx) => (
-          <button
-            type="button"
-            role="tab"
-            id={`service-tab-${idx}`}
-            aria-selected={idx === 0 ? 'true' : 'false'}
-            aria-controls={`service-panel-${idx}`}
-            data-carousel-tab={idx}
-            class={`relative overflow-hidden rounded-full border px-4 py-2 text-xs font-bold transition-all duration-300 sm:text-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-institu/30 ${
-              idx === 0
-                ? 'border-institu bg-institu text-white shadow-soft'
-                : 'border-navy/15 bg-white/95 text-navy hover:border-institu hover:text-institu'
-            }`}
-          >
-            <span class="relative z-10">{grupo.servicio}</span>
-            <span
-              data-tab-progress
-              class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left bg-white/75"
-              style={`transform: scaleX(${idx === 0 ? 0 : 0}); opacity: ${idx === 0 ? 1 : 0};`}
-              aria-hidden="true"
-            ></span>
-          </button>
-        ))}
+        {clientesPorServicio.map((grupo, idx) => {
+          const accent = serviceAccents[idx % serviceAccents.length];
+          return (
+            <button
+              type="button"
+              role="tab"
+              id={`service-tab-${idx}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-controls={`service-panel-${idx}`}
+              data-carousel-tab={idx}
+              data-accent={accent}
+              style={`--tab-accent: ${accent};`}
+              class="service-tab relative overflow-hidden rounded-full border px-4 py-2 text-xs font-bold transition-all duration-300 sm:text-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-institu/30"
+            >
+              <span class="relative z-10">{grupo.servicio}</span>
+              <span
+                data-tab-progress
+                class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left bg-white/80"
+                style={`transform: scaleX(0); opacity: ${idx === 0 ? 1 : 0};`}
+                aria-hidden="true"
+              ></span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Carrusel deslizante con vista previa parcial de la siguiente tarjeta */}
@@ -232,21 +233,48 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
 
       {/* Indicadores inferiores */}
       <div class="mt-4 flex items-center justify-center gap-2" aria-label="Indicadores de servicio">
-        {clientesPorServicio.map((grupo, idx) => (
-          <button
-            type="button"
-            data-carousel-dot={idx}
-            aria-label={`Ver ${grupo.servicio}`}
-            aria-current={idx === 0 ? 'true' : 'false'}
-            class={`h-2 rounded-full transition-all duration-300 ${
-              idx === 0 ? 'w-7 bg-institu' : 'w-2.5 bg-navy/20 hover:bg-navy/40'
-            }`}
-          ></button>
-        ))}
+        {clientesPorServicio.map((grupo, idx) => {
+          const accent = serviceAccents[idx % serviceAccents.length];
+          return (
+            <button
+              type="button"
+              data-carousel-dot={idx}
+              data-accent={accent}
+              aria-label={`Ver ${grupo.servicio}`}
+              aria-current={idx === 0 ? 'true' : 'false'}
+              style={idx === 0 ? `background-color: ${accent};` : undefined}
+              class={`h-2 rounded-full transition-all duration-300 ${
+                idx === 0 ? 'w-7' : 'w-2.5 bg-navy/20 hover:bg-navy/40'
+              }`}
+            ></button>
+          );
+        })}
       </div>
     </div>
   </div>
 </section>
+
+<style>
+  .service-tab[aria-selected='false'] {
+    border-color: rgba(0, 45, 86, 0.15);
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #002d56;
+  }
+  .service-tab[aria-selected='false']:hover {
+    border-color: var(--tab-accent);
+    color: var(--tab-accent);
+  }
+  .service-tab[aria-selected='true'] {
+    border-color: var(--tab-accent);
+    background-color: var(--tab-accent);
+    color: #ffffff;
+    box-shadow: 0 10px 25px -8px rgba(0, 45, 86, 0.25);
+  }
+  .service-tab[aria-selected='true']:hover {
+    color: #ffffff;
+    filter: brightness(1.08);
+  }
+</style>
 
 <script>
   function initServiceClientsCarousel() {
@@ -303,22 +331,16 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
       tabs.forEach((tab, idx) => {
         const isActive = idx === activeIndex;
         tab.setAttribute('aria-selected', String(isActive));
-        tab.classList.toggle('border-institu', isActive);
-        tab.classList.toggle('bg-institu', isActive);
-        tab.classList.toggle('text-white', isActive);
-        tab.classList.toggle('shadow-soft', isActive);
-        tab.classList.toggle('border-navy/15', !isActive);
-        tab.classList.toggle('bg-white/95', !isActive);
-        tab.classList.toggle('text-navy', !isActive);
       });
 
       dots.forEach((dot, idx) => {
         const isActive = idx === activeIndex;
+        const accent = dot.dataset.accent || '#0070C0';
         dot.setAttribute('aria-current', String(isActive));
         dot.classList.toggle('w-7', isActive);
-        dot.classList.toggle('bg-institu', isActive);
         dot.classList.toggle('w-2.5', !isActive);
         dot.classList.toggle('bg-navy/20', !isActive);
+        dot.style.backgroundColor = isActive ? accent : '';
       });
 
       applySlidePosition();
