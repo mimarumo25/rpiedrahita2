@@ -1,5 +1,6 @@
 ---
 import SectionHeading from './SectionHeading.astro';
+import { Icon } from 'astro-icon/components';
 import { clientesDestacados, clientesPorServicio } from '../data/clientes';
 import logoMadecentro from '../assets/clientes/madecentro.png';
 import logoEstra from '../assets/clientes/estra.svg';
@@ -46,6 +47,7 @@ const logosPorCliente: Record<string, ImageMetadata> = {
 };
 
 const dots = ['dot-0', 'dot-1', 'dot-2', 'dot-3'];
+const serviceAccents = ['#0070C0', '#E66C2C', '#7030A0', '#D97706', '#6CB83F'];
 const clientesBanner = clientesDestacados.map((nombre, i) => ({
   nombre,
   logo: logosPorCliente[nombre],
@@ -110,17 +112,266 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
     </div>
   </div>
 
-  <div class="container-rp mt-10">
-    <h3 class="mb-5 text-xl font-extrabold text-black">Explore nuestra experiencia por servicio</h3>
-    <div class="client-list rounded-3xl border border-navy/10 bg-white/95 px-5 shadow-soft sm:px-8">
-      {clientesPorServicio.map((grupo) => (
-        <details class="client-group border-b border-navy/15 last:border-b-0">
-          <summary class="cursor-pointer py-5 pr-2 font-display text-lg font-bold text-black sm:text-xl">{grupo.servicio}</summary>
-          <ul class="grid gap-x-10 gap-y-3 pb-7 pl-5 text-sm font-medium leading-relaxed text-black sm:grid-cols-2 sm:text-base lg:grid-cols-3">
-            {grupo.empresas.map((empresa) => <li class="list-disc marker:text-institu">{empresa}</li>)}
-          </ul>
-        </details>
-      ))}
+  <div class="container-rp mt-12">
+    <div id="service-clients-carousel" class="relative" aria-roledescription="carrusel" aria-label="Experiencia de clientes por servicio">
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h3 class="font-display text-2xl font-extrabold text-black sm:text-3xl">Explore nuestra experiencia por servicio</h3>
+          <p class="mt-1 text-sm font-medium text-navy/80">Seleccione un servicio o deje que el carrusel avance automáticamente.</p>
+        </div>
+
+        <div class="flex items-center gap-2 self-end lg:self-auto">
+          <button
+            type="button"
+            data-carousel-prev
+            aria-label="Servicio anterior"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-sm transition-all hover:border-institu hover:bg-institu hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-institu/30"
+          >
+            <Icon name="ph:caret-left-bold" class="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            data-carousel-next
+            aria-label="Siguiente servicio"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy/15 bg-white text-navy shadow-sm transition-all hover:border-institu hover:bg-institu hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-institu/30"
+          >
+            <Icon name="ph:caret-right-bold" class="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      {/* Pestañas de servicio con barra de progreso en la activa */}
+      <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Servicios de la firma">
+        {clientesPorServicio.map((grupo, idx) => (
+          <button
+            type="button"
+            role="tab"
+            id={`service-tab-${idx}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            aria-controls={`service-panel-${idx}`}
+            data-carousel-tab={idx}
+            class={`relative overflow-hidden rounded-full border px-4 py-2 text-xs font-bold transition-all duration-300 sm:text-sm focus:outline-none focus-visible:ring-4 focus-visible:ring-institu/30 ${
+              idx === 0
+                ? 'border-institu bg-institu text-white shadow-soft'
+                : 'border-navy/15 bg-white/95 text-navy hover:border-institu hover:text-institu'
+            }`}
+          >
+            <span class="relative z-10">{grupo.servicio}</span>
+            <span
+              data-tab-progress
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left bg-white/75"
+              style={`transform: scaleX(${idx === 0 ? 0 : 0}); opacity: ${idx === 0 ? 1 : 0};`}
+              aria-hidden="true"
+            ></span>
+          </button>
+        ))}
+      </div>
+
+      {/* Carrusel deslizante con vista previa parcial de la siguiente tarjeta */}
+      <div class="mt-5 overflow-hidden rounded-4xl" data-carousel-viewport>
+        <div
+          data-carousel-track
+          class="flex transition-transform duration-500 ease-out will-change-transform"
+        >
+          {clientesPorServicio.map((grupo, idx) => {
+            const accent = serviceAccents[idx % serviceAccents.length];
+            const total = grupo.empresas.length;
+            const numLabel = String(idx + 1).padStart(2, '0');
+            return (
+              <div
+                role="tabpanel"
+                id={`service-panel-${idx}`}
+                aria-labelledby={`service-tab-${idx}`}
+                data-carousel-slide={idx}
+                class="w-full shrink-0 pr-0 lg:w-[92%] lg:pr-5"
+              >
+                <article
+                  class="relative flex h-full flex-col justify-between overflow-hidden rounded-4xl border border-navy/10 bg-white/95 p-6 shadow-soft sm:p-8"
+                  style={`--svc-accent: ${accent};`}
+                >
+                  <div class="absolute inset-x-0 top-0 h-1.5" style={`background: ${accent};`} aria-hidden="true"></div>
+
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-navy/10 pb-4">
+                      <div class="flex items-center gap-3.5">
+                        <span
+                          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-display text-sm font-extrabold text-white shadow-sm"
+                          style={`background: ${accent};`}
+                        >
+                          {numLabel}
+                        </span>
+                        <div>
+                          <h4 class="font-display text-xl font-extrabold text-black sm:text-2xl">{grupo.servicio}</h4>
+                          <p class="text-xs font-semibold text-navy/75 sm:text-sm">
+                            {total} {total === 1 ? 'cliente destacado' : 'clientes destacados'}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                      {grupo.empresas.map((empresa, cIdx) => (
+                        <li class="flex items-center gap-3 rounded-2xl border border-navy/10 bg-blanco-co/75 px-4 py-3 text-sm font-semibold text-black shadow-[0_1px_2px_rgba(0,45,86,0.04)]">
+                          <span
+                            class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white font-display text-[11px] font-bold text-navy ring-1 ring-navy/10"
+                            aria-hidden="true"
+                          >
+                            {String(cIdx + 1).padStart(2, '0')}
+                          </span>
+                          <span class="leading-snug">{empresa}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Indicadores inferiores */}
+      <div class="mt-4 flex items-center justify-center gap-2" aria-label="Indicadores de servicio">
+        {clientesPorServicio.map((grupo, idx) => (
+          <button
+            type="button"
+            data-carousel-dot={idx}
+            aria-label={`Ver ${grupo.servicio}`}
+            aria-current={idx === 0 ? 'true' : 'false'}
+            class={`h-2 rounded-full transition-all duration-300 ${
+              idx === 0 ? 'w-7 bg-institu' : 'w-2.5 bg-navy/20 hover:bg-navy/40'
+            }`}
+          ></button>
+        ))}
+      </div>
     </div>
   </div>
 </section>
+
+<script>
+  function initServiceClientsCarousel() {
+    const root = document.getElementById('service-clients-carousel');
+    if (!root) return;
+
+    const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-carousel-slide]')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-carousel-tab]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]')];
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-carousel-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const viewport = root.querySelector<HTMLElement>('[data-carousel-viewport]');
+
+    if (!track || slides.length === 0) return;
+
+    const DURATION_MS = 5500;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let activeIndex = 0;
+    let elapsedMs = 0;
+    let lastTick = performance.now();
+    let hovered = false;
+    let focused = false;
+    let rafId = 0;
+
+    const canAutoAdvance = () =>
+      !preference.matches &&
+      !document.hidden &&
+      document.documentElement.dataset.motion !== 'paused' &&
+      !hovered &&
+      !focused;
+
+    function updateProgressVisual(ratio: number) {
+      const clamped = Math.max(0, Math.min(1, ratio));
+      tabs.forEach((tab, idx) => {
+        const bar = tab.querySelector<HTMLElement>('[data-tab-progress]');
+        if (!bar) return;
+        bar.style.opacity = idx === activeIndex ? '1' : '0';
+        bar.style.transform = `scaleX(${idx === activeIndex ? clamped : 0})`;
+      });
+    }
+
+    function applySlidePosition() {
+      const slideWidth = slides[0].getBoundingClientRect().width;
+      const offset = activeIndex * slideWidth;
+      track!.style.transform = `translate3d(-${offset}px, 0, 0)`;
+    }
+
+    function goTo(index: number) {
+      activeIndex = (index + slides.length) % slides.length;
+      elapsedMs = 0;
+      lastTick = performance.now();
+
+      tabs.forEach((tab, idx) => {
+        const isActive = idx === activeIndex;
+        tab.setAttribute('aria-selected', String(isActive));
+        tab.classList.toggle('border-institu', isActive);
+        tab.classList.toggle('bg-institu', isActive);
+        tab.classList.toggle('text-white', isActive);
+        tab.classList.toggle('shadow-soft', isActive);
+        tab.classList.toggle('border-navy/15', !isActive);
+        tab.classList.toggle('bg-white/95', !isActive);
+        tab.classList.toggle('text-navy', !isActive);
+      });
+
+      dots.forEach((dot, idx) => {
+        const isActive = idx === activeIndex;
+        dot.setAttribute('aria-current', String(isActive));
+        dot.classList.toggle('w-7', isActive);
+        dot.classList.toggle('bg-institu', isActive);
+        dot.classList.toggle('w-2.5', !isActive);
+        dot.classList.toggle('bg-navy/20', !isActive);
+      });
+
+      applySlidePosition();
+      updateProgressVisual(0);
+    }
+
+    function tick(now: number) {
+      const dt = Math.min(100, Math.max(0, now - lastTick));
+      lastTick = now;
+
+      if (canAutoAdvance()) {
+        elapsedMs += dt;
+        if (elapsedMs >= DURATION_MS) {
+          goTo(activeIndex + 1);
+        } else {
+          updateProgressVisual(elapsedMs / DURATION_MS);
+        }
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    tabs.forEach((tab, idx) => tab.addEventListener('click', () => goTo(idx)));
+    dots.forEach((dot, idx) => dot.addEventListener('click', () => goTo(idx)));
+    prevBtn?.addEventListener('click', () => goTo(activeIndex - 1));
+    nextBtn?.addEventListener('click', () => goTo(activeIndex + 1));
+
+    root.addEventListener('mouseenter', () => { hovered = true; });
+    root.addEventListener('mouseleave', () => { hovered = false; lastTick = performance.now(); });
+    root.addEventListener('focusin', () => { focused = true; });
+    root.addEventListener('focusout', () => { focused = false; lastTick = performance.now(); });
+
+    // Soporte de deslizamiento táctil en móvil
+    let touchStartX = 0;
+    viewport?.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0]?.clientX ?? 0;
+    }, { passive: true });
+    viewport?.addEventListener('touchend', (e) => {
+      const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;
+      if (Math.abs(dx) > 45) goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+    }, { passive: true });
+
+    window.addEventListener('resize', applySlidePosition);
+    document.addEventListener('rp:motion-change', () => { lastTick = performance.now(); });
+    document.addEventListener('visibilitychange', () => { lastTick = performance.now(); });
+
+    goTo(0);
+    cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initServiceClientsCarousel);
+  } else {
+    initServiceClientsCarousel();
+  }
+</script>

@@ -10,10 +10,19 @@ import leaLogo from '../assets/lea-global.png';
       <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-7">
           <h2 class="text-fluid-xl leading-tight text-black">¿Quiénes somos?<br /><span class="word-mark mark-verde">Un aliado para decidir.</span></h2>
-          <ul class="mt-7 flex flex-wrap gap-2.5 text-sm font-semibold text-navy" aria-label="Nuestra forma de trabajar">
-            <li class="rounded-full bg-coral px-4 py-2 text-white shadow-sm">Independencia</li>
-            <li class="rounded-full bg-turquesa px-4 py-2 text-navy shadow-sm">Rigor técnico</li>
-            <li class="rounded-full bg-verde-est px-4 py-2 text-navy shadow-sm">Visión estratégica</li>
+          <ul class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-navy/10 py-3.5 text-sm font-semibold text-black sm:text-base" aria-label="Nuestra forma de trabajar">
+            <li class="inline-flex items-center gap-2.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-coral" aria-hidden="true"></span>
+              <span>Independencia</span>
+            </li>
+            <li class="inline-flex items-center gap-2.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-turquesa" aria-hidden="true"></span>
+              <span>Rigor técnico</span>
+            </li>
+            <li class="inline-flex items-center gap-2.5">
+              <span class="h-2.5 w-2.5 rounded-full bg-verde-est" aria-hidden="true"></span>
+              <span>Visión estratégica</span>
+            </li>
           </ul>
           <div class="mt-7 space-y-4 text-base font-medium leading-relaxed text-black">
             {firma.presentacion.map((parrafo, i) => (

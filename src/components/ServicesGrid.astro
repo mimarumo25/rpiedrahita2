@@ -17,25 +17,27 @@ import { Icon } from 'astro-icon/components';
       {servicios.map((servicio) => <ServiceCard servicio={servicio} />)}
     </div>
 
-    <div class="mt-12 flex flex-col items-center justify-between gap-5 rounded-4xl border border-navy/10 bg-white/85 p-6 shadow-soft backdrop-blur-xl sm:flex-row sm:p-9" data-reveal>
-      <div class="max-w-2xl text-center sm:text-left">
-        <span class="eyebrow">
+    <div class="relative mt-12 flex flex-col items-center justify-between gap-6 overflow-hidden rounded-4xl border border-white/15 bg-gradient-to-br from-[#002D56] via-[#00447C] to-[#0064AD] p-6 text-white shadow-soft-lg sm:flex-row sm:p-9" data-reveal>
+      <div class="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-turquesa/25 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-16 left-10 h-52 w-52 rounded-full bg-coral/20 blur-3xl" aria-hidden="true"></div>
+      <div class="relative max-w-2xl text-center sm:text-left">
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-white backdrop-blur-sm">
           <span class="h-2 w-2 rounded-full bg-coral" aria-hidden="true"></span>
           Herramientas de consulta
         </span>
-        <h3 class="mt-3 font-display text-2xl font-extrabold text-black sm:text-3xl">
+        <h3 class="mt-3 font-display text-2xl font-extrabold text-white sm:text-3xl">
           Recursos y Calculadoras Tributarias
         </h3>
-        <p class="mt-2 text-sm font-medium leading-relaxed text-black sm:text-base">
+        <p class="mt-2 text-sm font-medium leading-relaxed text-white/95 sm:text-base">
           Consulte en nuestra sección dedicada el Calendario Tributario 2026, la Cartilla Tributaria 2026, la herramienta para comprobar si su empresa está obligada a tener Revisor Fiscal y el convertidor de UVT 2026.
         </p>
       </div>
-      <div class="flex shrink-0 flex-wrap items-center justify-center gap-3">
-        <a href="/herramientas" class="btn-primary">
+      <div class="relative flex shrink-0 flex-wrap items-center justify-center gap-3">
+        <a href="/herramientas" class="btn-coral">
           <Icon name="ph:calculator-bold" class="h-4 w-4" />
           Ir a herramientas
         </a>
-        <a href={whatsappLink} target="_blank" rel="noopener" class="btn-ghost">
+        <a href={whatsappLink} target="_blank" rel="noopener" class="btn border-2 border-white/45 bg-white/10 text-white backdrop-blur hover:border-white hover:bg-white/20 hover:-translate-y-0.5">
           Hablemos de los servicios que necesitas <Icon name="ph:arrow-up-right-bold" class="h-4 w-4" />
         </a>
       </div>
