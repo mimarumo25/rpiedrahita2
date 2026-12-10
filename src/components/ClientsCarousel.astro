@@ -175,11 +175,11 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
         })}
       </div>
 
-      {/* Carrusel deslizante con vista previa parcial de la siguiente tarjeta */}
-      <div class="mt-5 overflow-hidden rounded-4xl" data-carousel-viewport>
+      {/* Carrusel deslizante con altura adaptativa al servicio activo */}
+      <div class="mt-5 overflow-hidden rounded-4xl transition-[height] duration-300 ease-out" data-carousel-viewport>
         <div
           data-carousel-track
-          class="flex transition-transform duration-500 ease-out will-change-transform"
+          class="flex items-start transition-transform duration-500 ease-out will-change-transform"
         >
           {clientesPorServicio.map((grupo, idx) => {
             const accent = serviceAccents[idx % serviceAccents.length];
@@ -193,7 +193,7 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
                 class="w-full shrink-0 pr-0 lg:w-[92%] lg:pr-5"
               >
                 <article
-                  class="relative flex h-full flex-col justify-between overflow-hidden rounded-4xl border border-navy/10 bg-white/95 p-6 shadow-soft sm:p-8"
+                  class="relative flex flex-col justify-between overflow-hidden rounded-4xl border border-navy/10 bg-white/95 p-4 shadow-soft sm:p-8"
                   style={`--svc-accent: ${accent};`}
                 >
                   <div class="absolute inset-x-0 top-0 h-1.5" style={`background: ${accent};`} aria-hidden="true"></div>
@@ -212,15 +212,15 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
                       </div>
                     </div>
 
-                    <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <ul class="mt-4 grid grid-cols-1 gap-2 min-[420px]:grid-cols-2 sm:mt-5 sm:gap-3 lg:grid-cols-3">
                       {grupo.empresas.map((empresa) => (
-                        <li class="flex items-center gap-3 rounded-2xl border border-navy/10 bg-blanco-co/75 px-4 py-3 text-sm font-semibold text-black shadow-[0_1px_2px_rgba(0,45,86,0.04)]">
+                        <li class="flex items-center gap-2.5 rounded-2xl border border-navy/10 bg-blanco-co/75 px-3 py-2 text-xs font-semibold text-black shadow-[0_1px_2px_rgba(0,45,86,0.04)] sm:gap-3 sm:px-4 sm:py-3 sm:text-sm">
                           <span
-                            class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white ring-1 ring-navy/10"
+                            class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white ring-1 ring-navy/10 sm:h-7 sm:w-7"
                             style={`color: ${accent};`}
                             aria-hidden="true"
                           >
-                            <Icon name="ph:buildings-duotone" class="h-4 w-4" />
+                            <Icon name="ph:buildings-duotone" class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                           </span>
                           <span class="leading-snug">{empresa}</span>
                         </li>
@@ -301,14 +301,17 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
     let lastTick = performance.now();
     let hovered = false;
     let focused = false;
+    let touching = false;
     let rafId = 0;
+    let lastViewportWidth = viewport?.getBoundingClientRect().width ?? 0;
 
     const canAutoAdvance = () =>
       !preference.matches &&
       !document.hidden &&
       document.documentElement.dataset.motion !== 'paused' &&
       !hovered &&
-      !focused;
+      !focused &&
+      !touching;
 
     function updateProgressVisual(ratio: number) {
       const clamped = Math.max(0, Math.min(1, ratio));
@@ -320,10 +323,19 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
       });
     }
 
+    function syncViewportHeight() {
+      if (!viewport) return;
+      const activeSlide = slides[activeIndex];
+      if (activeSlide) {
+        viewport.style.height = `${activeSlide.offsetHeight}px`;
+      }
+    }
+
     function applySlidePosition() {
       const slideWidth = slides[0].getBoundingClientRect().width;
       const offset = activeIndex * slideWidth;
       track!.style.transform = `translate3d(-${offset}px, 0, 0)`;
+      syncViewportHeight();
     }
 
     function goTo(index: number) {
@@ -375,17 +387,35 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
     root.addEventListener('focusin', () => { focused = true; });
     root.addEventListener('focusout', () => { focused = false; lastTick = performance.now(); });
 
-    // Soporte de deslizamiento táctil en móvil
+    // Soporte de deslizamiento táctil horizontal sin interferir con el scroll vertical en móvil
     let touchStartX = 0;
+    let touchStartY = 0;
     viewport?.addEventListener('touchstart', (e) => {
+      touching = true;
       touchStartX = e.changedTouches[0]?.clientX ?? 0;
+      touchStartY = e.changedTouches[0]?.clientY ?? 0;
     }, { passive: true });
     viewport?.addEventListener('touchend', (e) => {
+      touching = false;
+      lastTick = performance.now();
       const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;
-      if (Math.abs(dx) > 45) goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+      const dy = (e.changedTouches[0]?.clientY ?? 0) - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+    }, { passive: true });
+    viewport?.addEventListener('touchcancel', () => {
+      touching = false;
+      lastTick = performance.now();
     }, { passive: true });
 
-    window.addEventListener('resize', applySlidePosition);
+    window.addEventListener('resize', () => {
+      const currentWidth = viewport?.getBoundingClientRect().width ?? 0;
+      if (Math.abs(currentWidth - lastViewportWidth) > 1) {
+        lastViewportWidth = currentWidth;
+        applySlidePosition();
+      }
+    });
     document.addEventListener('rp:motion-change', () => { lastTick = performance.now(); });
     document.addEventListener('visibilitychange', () => { lastTick = performance.now(); });
 
