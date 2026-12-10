@@ -48,6 +48,13 @@ const logosPorCliente: Record<string, ImageMetadata> = {
 
 const dots = ['dot-0', 'dot-1', 'dot-2', 'dot-3'];
 const serviceAccents = ['#0070C0', '#D9531E', '#7030A0', '#C26A00', '#2F8520'];
+const serviceIcons = [
+  'ph:shield-check-duotone',
+  'ph:calculator-duotone',
+  'ph:magnifying-glass-duotone',
+  'ph:users-three-duotone',
+  'ph:sliders-horizontal-duotone',
+];
 const clientesBanner = clientesDestacados.map((nombre, i) => ({
   nombre,
   logo: logosPorCliente[nombre],
@@ -176,8 +183,8 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
         >
           {clientesPorServicio.map((grupo, idx) => {
             const accent = serviceAccents[idx % serviceAccents.length];
+            const serviceIcon = serviceIcons[idx % serviceIcons.length];
             const total = grupo.empresas.length;
-            const numLabel = String(idx + 1).padStart(2, '0');
             return (
               <div
                 role="tabpanel"
@@ -196,10 +203,11 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-navy/10 pb-4">
                       <div class="flex items-center gap-3.5">
                         <span
-                          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl font-display text-sm font-extrabold text-white shadow-sm"
+                          class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm"
                           style={`background: ${accent};`}
+                          aria-hidden="true"
                         >
-                          {numLabel}
+                          <Icon name={serviceIcon} class="h-5 w-5" />
                         </span>
                         <div>
                           <h4 class="font-display text-xl font-extrabold text-black sm:text-2xl">{grupo.servicio}</h4>
@@ -211,13 +219,14 @@ const clientesBanner = clientesDestacados.map((nombre, i) => ({
                     </div>
 
                     <ul class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                      {grupo.empresas.map((empresa, cIdx) => (
+                      {grupo.empresas.map((empresa) => (
                         <li class="flex items-center gap-3 rounded-2xl border border-navy/10 bg-blanco-co/75 px-4 py-3 text-sm font-semibold text-black shadow-[0_1px_2px_rgba(0,45,86,0.04)]">
                           <span
-                            class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-white font-display text-[11px] font-bold text-navy ring-1 ring-navy/10"
+                            class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white ring-1 ring-navy/10"
+                            style={`color: ${accent};`}
                             aria-hidden="true"
                           >
-                            {String(cIdx + 1).padStart(2, '0')}
+                            <Icon name="ph:buildings-duotone" class="h-4 w-4" />
                           </span>
                           <span class="leading-snug">{empresa}</span>
                         </li>

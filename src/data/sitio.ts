@@ -9,8 +9,7 @@ export const WHATSAPP_HREF = `https://wa.me/${WHATSAPP_INDICATIVO}${WHATSAPP_NUM
 
 export const temporadaNavidad = {
   activa: true,
-  etiquetaHero: 'Feliz Navidad - Próspero Año 2027',
-  tituloSaludo: 'Nuestros mejores deseos en esta Navidad y un próspero 2027',
+  tituloSaludo: 'Nuestros mejores deseos en esta Navidad y un próspero año 2027',
   mensajeSaludo:
     'En RPIEDRAHÍTA AUDITORES & ASOCIADOS S.A.S. agradecemos profundamente la confianza de nuestros clientes, aliados y equipo humano durante este 2026. Que esta época fortalezca sus proyectos y que el 2027 llegue lleno de bienestar, unión y grandes decisiones.',
 } as const;

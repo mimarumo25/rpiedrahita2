@@ -4,6 +4,37 @@ import SectionHeading from './SectionHeading.astro';
 import { servicios } from '../data/servicios';
 import { whatsappLink } from '../data/sitio';
 import { Icon } from 'astro-icon/components';
+
+const herramientasDestacadas = [
+  {
+    titulo: 'Calendario Tributario',
+    detalle: 'Fechas clave 2026',
+    icono: 'ph:calendar-check-duotone',
+    color: '#00B0F0',
+    href: '/herramientas',
+  },
+  {
+    titulo: 'Cartilla Tributaria',
+    detalle: 'Guía normativa PDF',
+    icono: 'ph:book-open-text-duotone',
+    color: '#E66C2C',
+    href: '/herramientas',
+  },
+  {
+    titulo: 'Revisor Fiscal',
+    detalle: 'Validador de topes',
+    icono: 'ph:scales-duotone',
+    color: '#6CB83F',
+    href: '/herramientas#validador-revisoria',
+  },
+  {
+    titulo: 'Convertidor UVT y TRM',
+    detalle: 'Cálculo en tiempo real',
+    icono: 'ph:currency-circle-dollar-duotone',
+    color: '#FFC000',
+    href: '/herramientas#convertidor-uvt',
+  },
+];
 ---
 <section id="servicios" class="section-space">
   <div class="container-rp">
@@ -17,29 +48,71 @@ import { Icon } from 'astro-icon/components';
       {servicios.map((servicio) => <ServiceCard servicio={servicio} />)}
     </div>
 
-    <div class="relative mt-12 flex flex-col items-center justify-between gap-6 overflow-hidden rounded-4xl border border-white/15 bg-gradient-to-br from-[#002D56] via-[#00447C] to-[#0064AD] p-6 text-white shadow-soft-lg sm:flex-row sm:p-9" data-reveal>
-      <div class="pointer-events-none absolute -right-14 -top-14 h-56 w-56 rounded-full bg-turquesa/25 blur-3xl" aria-hidden="true"></div>
-      <div class="pointer-events-none absolute -bottom-16 left-10 h-52 w-52 rounded-full bg-coral/20 blur-3xl" aria-hidden="true"></div>
-      <div class="relative max-w-2xl text-center sm:text-left">
-        <span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-white backdrop-blur-sm">
-          <span class="h-2 w-2 rounded-full bg-coral" aria-hidden="true"></span>
-          Herramientas de consulta
-        </span>
-        <h3 class="mt-3 font-display text-2xl font-extrabold text-white sm:text-3xl">
-          Recursos y Calculadoras Tributarias
-        </h3>
-        <p class="mt-2 text-sm font-medium leading-relaxed text-white/95 sm:text-base">
-          Consulte en nuestra sección dedicada el Calendario Tributario 2026, la Cartilla Tributaria 2026, la herramienta para comprobar si su empresa está obligada a tener Revisor Fiscal y el convertidor de UVT 2026.
-        </p>
-      </div>
-      <div class="relative flex shrink-0 flex-wrap items-center justify-center gap-3">
-        <a href="/herramientas" class="btn-coral">
-          <Icon name="ph:calculator-bold" class="h-4 w-4" />
-          Ir a herramientas
-        </a>
-        <a href={whatsappLink} target="_blank" rel="noopener" class="btn border-2 border-white/45 bg-white/10 text-white backdrop-blur hover:border-white hover:bg-white/20 hover:-translate-y-0.5">
-          Hablemos de los servicios que necesitas <Icon name="ph:arrow-up-right-bold" class="h-4 w-4" />
-        </a>
+    <div
+      class="relative mt-12 overflow-hidden rounded-4xl border border-white/20 bg-gradient-to-br from-[#002244] via-[#003C72] to-[#0060A8] p-6 text-white shadow-soft-lg sm:p-9 lg:p-10"
+      data-reveal
+    >
+      {/* Halos animados con los colores institucionales */}
+      <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-turquesa/25 blur-3xl animate-blob-drift" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-20 left-8 h-60 w-60 rounded-full bg-coral/25 blur-3xl animate-blob-drift" style="animation-delay: -6s" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute left-1/2 top-0 h-44 w-44 -translate-x-1/2 rounded-full bg-verde-est/15 blur-3xl animate-blob-drift" style="animation-delay: -11s" aria-hidden="true"></div>
+
+      <div class="relative grid items-center gap-8 lg:grid-cols-12">
+        <div class="text-center lg:col-span-6 lg:text-left">
+          <span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-white backdrop-blur-sm">
+            <span class="relative flex h-2.5 w-2.5" aria-hidden="true">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-75"></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-coral"></span>
+            </span>
+            Herramientas de consulta
+          </span>
+
+          <h3 class="mt-4 font-display text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+            Recursos y Calculadoras Tributarias
+          </h3>
+          <p class="mt-3 text-sm font-medium leading-relaxed text-white/95 sm:text-base">
+            Consulte en nuestra sección dedicada el Calendario Tributario 2026, la Cartilla Tributaria 2026, la herramienta para comprobar si su empresa está obligada a tener Revisor Fiscal y el convertidor de UVT 2026.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <a href="/herramientas" class="btn-coral group">
+              <Icon name="ph:calculator-bold" class="h-4 w-4 transition-transform duration-300 group-hover:scale-110" />
+              Ir a herramientas
+              <Icon name="ph:arrow-right-bold" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener"
+              class="btn group border-2 border-white/45 bg-white/10 text-white backdrop-blur hover:-translate-y-0.5 hover:border-white hover:bg-white/20"
+            >
+              Hablemos de los servicios que necesitas
+              <Icon name="ph:arrow-up-right-bold" class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Accesos directos animados con iconos alusivos a cada herramienta */}
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-6">
+          {herramientasDestacadas.map((item) => (
+            <a
+              href={item.href}
+              class="group flex items-center gap-3.5 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-white/45 hover:bg-white/15 hover:shadow-soft"
+            >
+              <span
+                class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/95 shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
+                style={`color: ${item.color};`}
+                aria-hidden="true"
+              >
+                <Icon name={item.icono} class="h-6 w-6" />
+              </span>
+              <span class="min-w-0">
+                <strong class="block font-display text-sm font-bold text-white sm:text-[0.95rem]">{item.titulo}</strong>
+                <span class="mt-0.5 block text-xs font-medium text-white/85">{item.detalle}</span>
+              </span>
+            </a>
+          ))}
+        </div>
       </div>
     </div>
   </div>
