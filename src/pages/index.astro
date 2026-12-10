@@ -7,8 +7,41 @@ import ClientsCarousel from '../components/ClientsCarousel.astro';
 import TestimonialsSection from '../components/TestimonialsSection.astro';
 import ContactMap from '../components/ContactMap.astro';
 import CTASection from '../components/CTASection.astro';
+import { WHATSAPP_FORMATEADO } from '../data/sitio';
+
+const homeGraph = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: '¿Qué servicios ofrece RPIEDRAHÍTA AUDITORES & ASOCIADOS S.A.S. en Colombia?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Con más de +42 años de trayectoria desde Medellín, ofrece Revisoría Fiscal, Auditoría Externa e Interna, Outsourcing Contable y Gestión Tributaria, BPO de Nómina y Outsourcing de Control Interno.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Cuándo está obligada una empresa a tener Revisor Fiscal en Colombia en 2026?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Según la Ley 43 de 1990 (Art. 13, Parágrafo 2°) y el Código de Comercio (Art. 203), están obligadas las sociedades por acciones, sucursales de compañías extranjeras y las sociedades comerciales cuyos activos brutos al 31 de diciembre del año anterior sean iguales o superiores a 5.000 SMLMV ($7.117.500.000 COP) o cuyos ingresos brutos alcancen 3.000 SMLMV ($4.270.500.000 COP).',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: '¿Dónde están ubicadas las oficinas de RPiedrahíta y cómo contactarlos?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Las oficinas están en el Edificio Bermora, Oficina 501, Carrera 50 N° 52 – 22, Pasaje Astoria, Medellín, Colombia. Atención por teléfono fijo (+57) 604 448 93 90, WhatsApp ${WHATSAPP_FORMATEADO} y correo contaduria@rpiedrahita.co.`,
+        },
+      },
+    ],
+  },
+];
 ---
-<BaseLayout>
+<BaseLayout extraGraph={homeGraph}>
   <Hero />
   <AboutSection />
   <ServicesGrid />

@@ -14,19 +14,23 @@ import MotionControl from '../components/MotionControl.astro';
 interface Props {
   title?: string;
   description?: string;
+  keywords?: string;
   canonicalPath?: string;
+  extraGraph?: Record<string, unknown>[];
 }
 
 const defaultTitle = 'RPiedrahíta | Revisoría Fiscal, Auditoría y Outsourcing Contable en Medellín';
 const defaultDescription = 'Firma con más de +42 años de trayectoria en Medellín, Colombia. Revisoría fiscal, auditoría externa e interna, outsourcing contable, gestión tributaria y BPO de nómina. Miembro de LEA Global.';
 
+const defaultKeywords = 'revisoría fiscal Medellín, auditoría externa Medellín, auditoría interna Colombia, outsourcing contable Medellín, gestión tributaria, BPO de nómina Colombia, control interno, debida diligencia, contadores públicos Medellín, RPiedrahíta, LEA Global Colombia';
+
 const {
   title = defaultTitle,
   description = defaultDescription,
+  keywords = defaultKeywords,
   canonicalPath = '/',
+  extraGraph = [],
 } = Astro.props;
-
-const keywords = 'revisoría fiscal Medellín, auditoría externa Medellín, auditoría interna Colombia, outsourcing contable Medellín, gestión tributaria, BPO de nómina Colombia, control interno, debida diligencia, contadores públicos Medellín, RPiedrahíta, LEA Global Colombia';
 const siteRoot = new URL('/', Astro.site).toString();
 const canonical = new URL(canonicalPath, Astro.site).toString();
 const logoUrl = new URL('/logotipo.png', Astro.site).toString();
@@ -82,7 +86,16 @@ const structuredData = {
         },
       ],
       email: firma.contacto.email,
+      taxID: '890.936.772-4',
       foundingDate: '1984',
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          opens: '08:00',
+          closes: '17:30',
+        },
+      ],
       slogan: 'Experiencia que genera confianza. Conocimiento que impulsa decisiones.',
       address: {
         '@type': 'PostalAddress',
@@ -192,6 +205,7 @@ const structuredData = {
         url: imageUrl,
       },
     },
+    ...extraGraph,
   ],
 };
 ---
@@ -233,7 +247,7 @@ const structuredData = {
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="675" />
-    <meta property="og:image:alt" content="Imagen de referencia empresarial en Medellín al atardecer" />
+    <meta property="og:image:alt" content="Oficinas corporativas de RPiedrahíta Auditores & Asociados S.A.S. en Medellín, Colombia" />
 
     {/* Twitter / X Cards */}
     <meta name="twitter:card" content="summary_large_image" />

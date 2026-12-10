@@ -31,7 +31,7 @@ test('la salida pública de la landing contiene contenido real, sin metodología
   }
   assert.match(html, /Política de Tratamiento de Datos Personales\./);
   assert.match(html, /NIT N° 890\.936\.772 – 4/);
-  assert.doesNotMatch(html, /Lorem ipsum|Texto provisional|relleno provisional/i);
+  assert.doesNotMatch(html, /Lorem ipsum|Texto provisional|relleno provisional|conversor/i);
   assert.doesNotMatch(html, /Imagen de referencia</);
   assert.doesNotMatch(html, /image-lightbox|data-lightbox-trigger|cursor-zoom-in|Clic para ampliar|Ampliar foto/i);
   assert.ok(html.includes('https://www.instagram.com/p/C7kjm7dRlBs/'), 'Enlace de Instagram');

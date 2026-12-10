@@ -93,4 +93,59 @@ const isCurrent = (href: string) =>
       if (event.matches && menu.open) closeMenu();
     });
   }
+
+  // Estado activo y limpieza del recuadro de foco al hacer clic en el menú
+  const desktopLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav-link')];
+  const hashLinks = desktopLinks.filter((link) => {
+    const href = link.getAttribute('href') || '';
+    return href.startsWith('#');
+  });
+
+  desktopLinks.forEach((link) => {
+    link.addEventListener('pointerup', () => link.blur());
+  });
+
+  if (hashLinks.length > 0) {
+    const setActiveHash = (targetHash: string) => {
+      hashLinks.forEach((link) => {
+        const isMatch = link.getAttribute('href') === targetHash;
+        if (isMatch) {
+          link.setAttribute('aria-current', 'true');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    hashLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const href = link.getAttribute('href');
+        if (href) setActiveHash(href);
+        link.blur();
+      });
+    });
+
+    const initialHash = window.location.hash;
+    setActiveHash(hashLinks.some((l) => l.getAttribute('href') === initialHash) ? initialHash : '#inicio');
+
+    const sectionIds = hashLinks
+      .map((l) => (l.getAttribute('href') || '').slice(1))
+      .filter(Boolean);
+    const sections = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (sections.length > 0 && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible?.target?.id) setActiveHash(`#${visible.target.id}`);
+        },
+        { rootMargin: '-30% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    }
+  }
 </script>

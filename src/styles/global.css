@@ -108,15 +108,25 @@
 
   /* --- Enlace de navegación --- */
   .nav-link {
-    @apply relative text-[0.95rem] font-semibold text-black transition-colors duration-200 hover:text-institu;
+    @apply relative text-[0.95rem] font-semibold text-black transition-colors duration-200 hover:text-institu focus:outline-none;
+  }
+  .nav-link:focus-visible {
+    outline: none;
+    @apply text-institu;
   }
   .nav-link::after {
     content: '';
     @apply absolute -bottom-1 left-0 h-0.5 w-0 rounded-full bg-institu transition-all duration-300;
   }
   .nav-link:hover::after,
-  .nav-link[aria-current='page']::after {
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current='page']::after,
+  .nav-link[aria-current='true']::after {
     @apply w-full;
+  }
+  .nav-link[aria-current='page'],
+  .nav-link[aria-current='true'] {
+    @apply text-institu;
   }
 
   /* --- Tarjeta de métrica --- */
