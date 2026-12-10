@@ -49,9 +49,10 @@ const heroPreload = canonicalPath === '/'
       quality: 74,
     })
   : null;
-const imageUrl = temporadaNavidad.activa
-  ? new URL('/og-navidad-2026.jpg', Astro.site).toString()
-  : new URL(socialImage.src, Astro.site).toString();
+const imageUrl = new URL(
+  temporadaNavidad.activa ? '/og-navidad-2026.jpg' : '/og-rpiedrahita.jpg',
+  Astro.site
+).toString();
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION;
 
 const structuredData = {
@@ -249,7 +250,7 @@ const structuredData = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content={temporadaNavidad.activa ? '630' : '675'} />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Oficinas corporativas de RPiedrahíta Auditores & Asociados S.A.S. en Medellín, Colombia" />
 
     {/* Twitter / X Cards */}
