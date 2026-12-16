@@ -3,8 +3,8 @@ import { whatsappLink, recursosTributarios, indicadoresTributarios } from '../da
 import ExchangeRates from './ExchangeRates.astro';
 import { Icon } from 'astro-icon/components';
 
-const topeActivosCop = indicadoresTributarios.smlmv2025 * indicadoresTributarios.topeActivosRevisoriaSmlmv;
-const topeIngresosCop = indicadoresTributarios.smlmv2025 * indicadoresTributarios.topeIngresosRevisoriaSmlmv;
+const topeActivosCop = indicadoresTributarios.smlmv2026 * indicadoresTributarios.topeActivosRevisoriaSmlmv;
+const topeIngresosCop = indicadoresTributarios.smlmv2026 * indicadoresTributarios.topeIngresosRevisoriaSmlmv;
 const formatMiles = (val: number) =>
   new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 }).format(val);
 const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
@@ -55,7 +55,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
               Parámetros tributarios y laborales — Año de referencia {indicadoresTributarios.anioVigente}
             </h2>
             <p class="mt-1.5 text-sm font-medium leading-relaxed text-black">
-              Todas las herramientas, convertidores, topes y publicaciones dispuestos en esta sección utilizan como base los <strong class="font-semibold">valores oficiales de referencia del año {indicadoresTributarios.anioVigente}</strong> en Colombia, así como los indicadores del <strong class="font-semibold">año {indicadoresTributarios.anioAnterior}</strong> cuando la norma exige evaluar cifras al cierre del período inmediatamente anterior (UVT {indicadoresTributarios.anioAnterior}: <strong class="font-semibold">{formatCop(indicadoresTributarios.uvt2025)}</strong> según <strong class="font-semibold">{indicadoresTributarios.normaUvt2025}</strong>).
+              Todas las herramientas, convertidores, topes y publicaciones dispuestos en esta sección utilizan como base los <strong class="font-semibold">valores oficiales vigentes del año {indicadoresTributarios.anioVigente}</strong> en Colombia, incluyendo la UVT, el SMLMV, el auxilio de transporte y los topes legales de Revisoría Fiscal del {indicadoresTributarios.anioVigente}.
             </p>
           </div>
         </div>
@@ -99,13 +99,16 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
 
           <div class="rounded-2xl border border-navy/10 bg-white px-4 py-3.5 shadow-sm">
             <dt class="text-xs font-bold uppercase tracking-wider text-black">
-              Salario Mínimo {indicadoresTributarios.anioAnterior} (base topes {indicadoresTributarios.anioVigente})
+              Topes Revisoría Fiscal ({indicadoresTributarios.anioVigente})
             </dt>
             <dd class="mt-1 font-display text-xl font-extrabold tabular-nums text-black">
-              {formatCop(indicadoresTributarios.smlmv2025)}
+              5.000 / 3.000 SMLMV
+            </dd>
+            <dd class="mt-1 text-xs font-medium text-black tabular-nums">
+              Activos {formatCop(topeActivosCop)} · Ingresos {formatCop(topeIngresosCop)}
             </dd>
             <dd class="mt-1 text-xs font-medium text-institu">
-              {indicadoresTributarios.normaSmlmv2025}
+              {indicadoresTributarios.normaRevisoriaTopes}
             </dd>
           </div>
         </dl>
@@ -154,7 +157,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
           <span class="inline-flex items-center gap-2">
             <span id="badge-vigencia-dot" class="h-2.5 w-2.5 shrink-0 rounded-full bg-verde-est"></span>
             <span id="texto-vigencia-indicadores" class="tabular-nums">
-              Parámetros precargados — Año {indicadoresTributarios.anioVigente}: UVT {indicadoresTributarios.anioVigente} {formatCop(indicadoresTributarios.uvt2026)} · SMLMV {indicadoresTributarios.anioAnterior} (base topes {indicadoresTributarios.anioVigente}) {formatCop(indicadoresTributarios.smlmv2025)}
+              Parámetros precargados — Año {indicadoresTributarios.anioVigente}: UVT {indicadoresTributarios.anioVigente} {formatCop(indicadoresTributarios.uvt2026)} · SMLMV {indicadoresTributarios.anioVigente} {formatCop(indicadoresTributarios.smlmv2026)}
             </span>
           </span>
           <span
@@ -186,7 +189,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
                 {indicadoresTributarios.normaRevisoriaTopes}
               </span>
               <span class="text-xs font-extrabold tabular-nums text-black">
-                Año {indicadoresTributarios.anioVigente} · 5.000 / 3.000 SMLMV ({indicadoresTributarios.anioAnterior})
+                Año {indicadoresTributarios.anioVigente} · 5.000 / 3.000 SMLMV ({indicadoresTributarios.anioVigente})
               </span>
             </div>
 
@@ -194,7 +197,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
               Compruebe si su empresa está obligada a tener Revisor Fiscal
             </h3>
             <p class="mt-2 text-sm font-medium leading-relaxed text-black">
-              Valide la obligatoriedad para el <strong class="font-semibold">año {indicadoresTributarios.anioVigente}</strong> verificando si los activos o ingresos brutos al 31 de diciembre de <strong class="font-semibold">{indicadoresTributarios.anioAnterior}</strong> igualan o superan los topes legales calculados con el SMLMV {indicadoresTributarios.anioAnterior} ({indicadoresTributarios.normaSmlmv2025}).
+              Valide la obligatoriedad para el <strong class="font-semibold">año {indicadoresTributarios.anioVigente}</strong> verificando si los activos o ingresos brutos de <strong class="font-semibold">{indicadoresTributarios.anioVigente}</strong> igualan o superan los topes legales calculados con el SMLMV {indicadoresTributarios.anioVigente} ({indicadoresTributarios.normaSmlmv2026}).
             </p>
 
             <div class="mt-5 space-y-4">
@@ -214,7 +217,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
 
                 <div>
                   <label for="rf-smlmv-base" class="block text-xs font-semibold text-black sm:text-sm">
-                    Salario Mínimo {indicadoresTributarios.anioAnterior} ($) <span class="font-medium text-institu">(editable)</span>
+                    Salario Mínimo {indicadoresTributarios.anioVigente} ($) <span class="font-medium text-institu">(editable)</span>
                   </label>
                   <div class="relative mt-1.5">
                     <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-bold text-black">$</span>
@@ -223,7 +226,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
                       type="text"
                       inputmode="numeric"
                       autocomplete="off"
-                      value={formatMiles(indicadoresTributarios.smlmv2025)}
+                      value={formatMiles(indicadoresTributarios.smlmv2026)}
                       class="w-full rounded-xl border border-navy/25 bg-blanco-co py-2.5 pl-7 pr-14 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
                     />
                     <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">COP</span>
@@ -234,7 +237,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
               <div class="grid gap-3.5 sm:grid-cols-2">
                 <div>
                   <label for="rf-activos" class="block text-xs font-semibold text-black sm:text-sm">
-                    Activos brutos a 31 de dic. de {indicadoresTributarios.anioAnterior} ($)
+                    Activos brutos año {indicadoresTributarios.anioVigente} ($)
                   </label>
                   <div class="relative mt-1.5">
                     <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-bold text-black">$</span>
@@ -243,19 +246,19 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
                       type="text"
                       inputmode="numeric"
                       autocomplete="off"
-                      placeholder="Ej: 7.500.000.000"
+                      placeholder="Ej: 9.000.000.000"
                       class="w-full rounded-xl border border-navy/25 bg-white py-2.5 pl-7 pr-14 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
                     />
                     <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">COP</span>
                   </div>
                   <span id="rf-tope-activos-label" class="mt-1.5 block text-xs font-medium tabular-nums text-black">
-                    Tope {indicadoresTributarios.anioVigente} (5.000 SMLMV {indicadoresTributarios.anioAnterior}): {formatCop(topeActivosCop)}
+                    Tope (5.000 SMLMV {indicadoresTributarios.anioVigente}): {formatCop(topeActivosCop)}
                   </span>
                 </div>
 
                 <div>
                   <label for="rf-ingresos" class="block text-xs font-semibold text-black sm:text-sm">
-                    Ingresos brutos cierre año {indicadoresTributarios.anioAnterior} ($)
+                    Ingresos brutos año {indicadoresTributarios.anioVigente} ($)
                   </label>
                   <div class="relative mt-1.5">
                     <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-bold text-black">$</span>
@@ -264,13 +267,13 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
                       type="text"
                       inputmode="numeric"
                       autocomplete="off"
-                      placeholder="Ej: 4.500.000.000"
+                      placeholder="Ej: 5.500.000.000"
                       class="w-full rounded-xl border border-navy/25 bg-white py-2.5 pl-7 pr-14 text-right text-sm font-medium tabular-nums text-black focus:border-institu focus:outline-none"
                     />
                     <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-xs font-semibold uppercase text-black">COP</span>
                   </div>
                   <span id="rf-tope-ingresos-label" class="mt-1.5 block text-xs font-medium tabular-nums text-black">
-                    Tope {indicadoresTributarios.anioVigente} (3.000 SMLMV {indicadoresTributarios.anioAnterior}): {formatCop(topeIngresosCop)}
+                    Tope (3.000 SMLMV {indicadoresTributarios.anioVigente}): {formatCop(topeIngresosCop)}
                   </span>
                 </div>
               </div>
@@ -279,10 +282,10 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
 
           <div id="rf-resultado-box" class="mt-5 rounded-2xl border border-navy/15 bg-blanco-co p-4 tabular-nums">
             <p id="rf-resultado-titulo" class="font-display text-sm font-bold text-black sm:text-base">
-              Ingrese los activos o ingresos brutos del año {indicadoresTributarios.anioAnterior} para comprobar
+              Ingrese los activos o ingresos brutos del año {indicadoresTributarios.anioVigente} para comprobar
             </p>
             <p id="rf-resultado-detalle" class="mt-1.5 text-xs font-medium leading-relaxed text-black sm:text-sm">
-              Para el año {indicadoresTributarios.anioVigente}, si los activos brutos al cierre de {indicadoresTributarios.anioAnterior} igualan o superan 5.000 SMLMV ({formatCop(topeActivosCop)}) o los ingresos brutos de {indicadoresTributarios.anioAnterior} igualan o superan 3.000 SMLMV ({formatCop(topeIngresosCop)}), su empresa está obligada a tener Revisor Fiscal ({indicadoresTributarios.normaRevisoriaTopes}).
+              Con base en el SMLMV {indicadoresTributarios.anioVigente}, si los activos brutos igualan o superan 5.000 SMLMV ({formatCop(topeActivosCop)}) o los ingresos brutos igualan o superan 3.000 SMLMV ({formatCop(topeIngresosCop)}), su empresa está obligada a tener Revisor Fiscal ({indicadoresTributarios.normaRevisoriaTopes}).
             </p>
             <a
               href={whatsappLink}
@@ -590,8 +593,8 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
     const topeActivos = smlmv * 5000;
     const topeIngresos = smlmv * 3000;
 
-    if (rfTopeActivosLabel) rfTopeActivosLabel.textContent = `Tope 2026 (5.000 SMLMV 2025): ${formatCop(topeActivos)}`;
-    if (rfTopeIngresosLabel) rfTopeIngresosLabel.textContent = `Tope 2026 (3.000 SMLMV 2025): ${formatCop(topeIngresos)}`;
+    if (rfTopeActivosLabel) rfTopeActivosLabel.textContent = `Tope (5.000 SMLMV 2026): ${formatCop(topeActivos)}`;
+    if (rfTopeIngresosLabel) rfTopeIngresosLabel.textContent = `Tope (3.000 SMLMV 2026): ${formatCop(topeIngresos)}`;
 
     if (rfTipo.value === 'obligada') {
       rfResultadoBox.className = 'mt-5 rounded-2xl border border-coral/40 bg-coral/10 p-4 tabular-nums';
@@ -608,8 +611,8 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
 
     if (!hasActivos && !hasIngresos) {
       rfResultadoBox.className = 'mt-5 rounded-2xl border border-navy/15 bg-blanco-co p-4 tabular-nums';
-      rfResultadoTitulo.textContent = 'Ingrese los activos o ingresos brutos del año 2025 para comprobar';
-      rfResultadoDetalle.textContent = `Para el año 2026, si los activos brutos al cierre de 2025 igualan o superan 5.000 SMLMV (${formatCop(topeActivos)}) o los ingresos brutos de 2025 igualan o superan 3.000 SMLMV (${formatCop(topeIngresos)}), está obligada a tener Revisor Fiscal (Ley 43 de 1990, Art. 13, Par. 2°).`;
+      rfResultadoTitulo.textContent = 'Ingrese los activos o ingresos brutos del año 2026 para comprobar';
+      rfResultadoDetalle.textContent = `Con base en el SMLMV 2026, si los activos brutos igualan o superan 5.000 SMLMV (${formatCop(topeActivos)}) o los ingresos brutos igualan o superan 3.000 SMLMV (${formatCop(topeIngresos)}), está obligada a tener Revisor Fiscal (Ley 43 de 1990, Art. 13, Par. 2°).`;
       return;
     }
 
@@ -620,13 +623,13 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
       rfResultadoBox.className = 'mt-5 rounded-2xl border border-coral/40 bg-coral/10 p-4 tabular-nums';
       rfResultadoTitulo.textContent = 'SÍ está obligada a tener Revisor Fiscal en 2026 (Ley 43 de 1990, Art. 13)';
       const motivos = [];
-      if (superaActivos) motivos.push(`sus activos de 2025 (${formatCop(activos)}) igualan o superan los 5.000 SMLMV (${formatCop(topeActivos)})`);
-      if (superaIngresos) motivos.push(`sus ingresos de 2025 (${formatCop(ingresos)}) igualan o superan los 3.000 SMLMV (${formatCop(topeIngresos)})`);
+      if (superaActivos) motivos.push(`sus activos de 2026 (${formatCop(activos)}) igualan o superan los 5.000 SMLMV (${formatCop(topeActivos)})`);
+      if (superaIngresos) motivos.push(`sus ingresos de 2026 (${formatCop(ingresos)}) igualan o superan los 3.000 SMLMV (${formatCop(topeIngresos)})`);
       rfResultadoDetalle.textContent = `De acuerdo con los valores ingresados, ${motivos.join(' y ')}. Resultado orientativo sujeto a verificación profesional.`;
     } else {
       rfResultadoBox.className = 'mt-5 rounded-2xl border border-verde-est/40 bg-verde-est/10 p-4 tabular-nums';
       rfResultadoTitulo.textContent = 'No supera los topes generales de obligatoriedad para 2026 (Ley 43 de 1990)';
-      rfResultadoDetalle.textContent = `Sus activos e ingresos de 2025 están por debajo de 5.000 SMLMV (${formatCop(topeActivos)}) y 3.000 SMLMV (${formatCop(topeIngresos)}). Verifique si sus estatutos sociales o una norma especial de su sector exigen Revisoría Fiscal.`;
+      rfResultadoDetalle.textContent = `Sus activos e ingresos de 2026 están por debajo de 5.000 SMLMV (${formatCop(topeActivos)}) y 3.000 SMLMV (${formatCop(topeIngresos)}). Verifique si sus estatutos sociales o una norma especial de su sector exigen Revisoría Fiscal.`;
     }
   }
 
@@ -700,7 +703,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
     .then((data) => {
       if (!data) return;
       if (uvtUnitario && data.uvt) uvtUnitario.value = milesFormatter.format(Number(data.uvt));
-      if (rfSmlmv && data.smlmvAnioAnterior) rfSmlmv.value = milesFormatter.format(Number(data.smlmvAnioAnterior));
+      if (rfSmlmv && data.smlmv) rfSmlmv.value = milesFormatter.format(Number(data.smlmv));
       actualizarRevisoria();
       actualizarDesdeUvt(`Sanción mínima DIAN ${data.anioVigente || 2026} (10 UVT · Art. 639 E.T.)`);
 
@@ -712,7 +715,7 @@ const formatCop = (val: number) => `$ ${formatMiles(Math.round(val))} COP`;
           textoVigencia.textContent = `Nota: Parámetros base del año ${anioConfig}. Verifique o edite manualmente en las casillas el valor de la UVT y del SMLMV vigentes en ${currentYear}.`;
         } else {
           dotVigencia.className = 'h-2.5 w-2.5 shrink-0 rounded-full bg-verde-est';
-          textoVigencia.textContent = `Parámetros precargados — Año ${anioConfig}: UVT ${anioConfig} ${formatCop(data.uvt)} · SMLMV ${data.anioAnterior} (base topes ${anioConfig}) ${formatCop(data.smlmvAnioAnterior)}`;
+          textoVigencia.textContent = `Parámetros precargados — Año ${anioConfig}: UVT ${anioConfig} ${formatCop(data.uvt)} · SMLMV ${anioConfig} ${formatCop(data.smlmv)}`;
         }
       }
     })
