@@ -73,7 +73,7 @@ export const recursosTributarios = [
   {
     titulo: 'Cartilla Tributaria 2026',
     descripcion: 'Guía práctica descargable de actualización tributaria y laboral para el año gravable 2026: UVT, renta, retenciones, sanciones y seguridad social.',
-    norma: 'Res. DIAN 000238 de 2025 · Decretos 0572, 1469 y 1470 de 2025',
+    norma: 'Res. DIAN 000238 de 2025 · Decretos 0572 y 1470 de 2025 · Decreto 0159 de 2026',
     href: '/CARTILLA_RP.pdf',
     archivo: 'CARTILLA_RP.pdf',
     icono: 'ph:book-open-text-duotone',
@@ -90,7 +90,7 @@ export const indicadoresTributarios = {
   uvt2025: 49799,
   normaUvt2025: 'Resolución DIAN 000193 del 4 de diciembre de 2024',
   smlmv2026: 1750905,
-  normaSmlmv2026: 'Decreto 1469 del 29 de diciembre de 2025',
+  normaSmlmv2026: 'Decreto 0159 del 19 de febrero de 2026',
   auxilioTransporte2026: 249095,
   normaAuxilio2026: 'Decreto 1470 del 29 de diciembre de 2025',
   smlmv2025: 1423500,

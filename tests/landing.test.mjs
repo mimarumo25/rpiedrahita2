@@ -81,9 +81,9 @@ test('la página independiente /herramientas contiene todas las calculadoras, de
   assert.match(html, /id="nota-referencia-2026"/);
   assert.match(html, /valores oficiales de referencia del año 2026/i);
   assert.match(html, /Resolución DIAN 000238 del 15 de diciembre de 2025/);
-  assert.match(html, /Decreto 1469 del 29 de diciembre de 2025/);
+  assert.match(html, /Decreto 0159 del 19 de febrero de 2026/);
   assert.match(html, /Decreto 1470 del 29 de diciembre de 2025/);
-  assert.match(html, /Decreto 1572 del 24 de diciembre de 2024/);
+  assert.doesNotMatch(html, /Decreto 1469|1\.423\.500/);
   assert.match(html, /Decreto 0572/);
   assert.match(html, /Calendario Tributario 2026/);
   assert.match(html, /Cartilla Tributaria 2026/);
@@ -116,7 +116,7 @@ test('las calculadoras tributarias formatean miles, TRM con 2 decimales y calcul
 
   const elements = {
     'rf-tipo-sociedad': makeEl('topes'),
-    'rf-smlmv-base': makeEl('1.423.500'),
+    'rf-smlmv-base': makeEl('1.750.905'),
     'rf-activos': makeEl(''),
     'rf-ingresos': makeEl(''),
     'rf-tope-activos-label': makeEl(),
@@ -176,15 +176,15 @@ test('las calculadoras tributarias formatean miles, TRM con 2 decimales y calcul
   assert.equal(elements['trm-live-pill'].hidden, false);
   assert.match(elements['trm-live-text'].textContent, /3\.757,08 COP\/USD/);
 
-  // Validar formateo contable con puntos de miles y tope de Revisoría Fiscal
+  // Validar formateo contable con puntos de miles y tope de Revisoría Fiscal con SMLMV 2026 ($8.754.525.000)
+  elements['rf-activos'].value = '9000000000';
+  elements['rf-activos'].dispatchEvent(new Event('input'));
+  assert.equal(elements['rf-activos'].value, '9.000.000.000');
+  assert.match(elements['rf-resultado-titulo'].textContent, /^SÍ está obligada/);
+
   elements['rf-activos'].value = '7500000000';
   elements['rf-activos'].dispatchEvent(new Event('input'));
   assert.equal(elements['rf-activos'].value, '7.500.000.000');
-  assert.match(elements['rf-resultado-titulo'].textContent, /^SÍ está obligada/);
-
-  elements['rf-activos'].value = '1000000000';
-  elements['rf-activos'].dispatchEvent(new Event('input'));
-  assert.equal(elements['rf-activos'].value, '1.000.000.000');
   assert.match(elements['rf-resultado-titulo'].textContent, /^No supera los topes/);
 
   // Validar preset UVT (con separador de miles en UVT y en COP) y conversión inversa Pesos -> UVT
