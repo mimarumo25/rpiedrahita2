@@ -47,7 +47,7 @@ test('la salida pública de la landing contiene contenido real, sin metodología
   assert.equal(existsSync(new URL('../dist/favicon.png', import.meta.url)), true);
   assert.match(html, /geo\.region" content="CO-ANT"/);
   assert.match(html, /OfferCatalog/);
-  assert.equal(existsSync(new URL('../dist/robots.txt', import.meta.url)), true);
+  assert.equal(existsSync(new URL('../dist/robots.txt', import.meta.url)), false);
   assert.equal(existsSync(new URL('../dist/sitemap.xml', import.meta.url)), true);
   assert.equal(existsSync(new URL('../dist/llms.txt', import.meta.url)), true);
   assert.equal(existsSync(new URL('../dist/site.webmanifest', import.meta.url)), true);
